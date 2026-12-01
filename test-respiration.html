@@ -84,6 +84,21 @@
         .bloc + .bloc { margin-top: 22px; }
         .avertissement { font-size: 13px; color: var(--pf-muted); border-left: 2px solid var(--pf-violet-soft); padding-left: 12px; margin-top: 26px; line-height: 1.6; }
 
+        .choix { display: grid; gap: 8px; clear: both; }
+        .choix label { position: relative; }
+        .choix input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+        .choix span { display: block; padding: 12px 16px; border: 1px solid var(--pf-line); border-radius: 10px; font-size: 15px; color: var(--pf-text); background: #fff; transition: border-color .2s, background .2s; }
+        .choix input:checked + span { border-color: var(--pf-violet); background: var(--pf-violet-pale); color: var(--pf-ink); font-weight: 500; }
+        .choix input:focus-visible + span { outline: 2px solid var(--pf-violet); outline-offset: 2px; }
+        .profil p + p { margin-top: 12px; }
+        .etape-suivante { background: var(--pf-cream-2); border-radius: 12px; padding: clamp(16px, 3vw, 24px); }
+        .etape-suivante p + p { margin-top: 10px; }
+        .etape-suivante h3, .portes h3 { font-size: 18px; font-weight: 500; color: var(--pf-ink); margin-bottom: 10px; }
+        .portes { margin-top: 28px; }
+        .portes .pf-cta { margin-top: 16px; }
+        .appel { border-top: 1px solid var(--pf-line); margin-top: 26px; padding-top: 22px; }
+        .appel .form-row { margin-top: 16px; }
+        .appel-merci { color: var(--pf-ink); font-weight: 400; margin-top: 22px; }
         [hidden] { display: none !important; }
         footer { background: var(--pf-ink); color: var(--pf-cream); padding: 36px var(--gutter); text-align: center; }
         footer p { color: #9b8fb3; font-size: 14px; }
@@ -152,9 +167,9 @@
                 </label>
                 <label class="coche">
                     <input type="checkbox" id="consentement-resultats">
-                    <span>J'accepte que mon score et les zones qui ressortent soient gardés dans ma fiche, pour recevoir des conseils adaptés. <em>(facultatif)</em></span>
+                    <span>J'accepte que mon score, les zones qui ressortent et ma réponse à la dernière question soient gardés dans ma fiche, pour recevoir des conseils adaptés. <em>(facultatif)</em></span>
                 </label>
-                <p class="note">Tes réponses détaillées ne quittent pas ton navigateur. Si tu coches la deuxième case, seuls ton score total et les zones qui ressortent sont gardés, par Etienne Yong (PEACOCK SAS), tant que tu restes inscrit. Pour les retirer : <a href="mailto:etienne.ywm@gmail.com">etienne.ywm@gmail.com</a>. <a href="/mentions-legales">Confidentialité</a>.</p>
+                <p class="note">Tes réponses détaillées ne quittent pas ton navigateur. Si tu coches la deuxième case, seuls ton score total, les zones qui ressortent et ta réponse à la dernière question (sommeil, stress ou corps) sont gardés, par Etienne Yong (PEACOCK SAS), tant que tu restes inscrit. Pour les retirer : <a href="mailto:etienne.ywm@gmail.com">etienne.ywm@gmail.com</a>. <a href="/mentions-legales">Confidentialité</a>.</p>
                 <div style="margin-top:20px">
                     <button type="submit" class="pf-cta pf-cta--block" id="bouton-inscription">Commencer le questionnaire</button>
                     <p class="form-status" id="statut-inscription" role="alert"></p>
@@ -168,8 +183,16 @@
             <h2>À quelle fréquence ressens-tu ces sensations ?</h2>
             <p style="margin-top:10px">Réponds sans trop réfléchir, en pensant à ces dernières semaines.</p>
             <form id="form-questionnaire" class="carte" style="margin-top:24px" novalidate>
-                <p class="progression" id="progression">0 réponse sur 16</p>
+                <p class="progression" id="progression">0 réponse sur 17</p>
                 <div id="questions"></div>
+                <fieldset class="question">
+                    <legend><span>17.</span>Une dernière question avant ton score. Ce qui te pèse le plus en ce moment ?</legend>
+                    <div class="choix">
+                        <label><input type="radio" name="profil" value="sommeil" required><span>Mon sommeil</span></label>
+                        <label><input type="radio" name="profil" value="stress"><span>Mon stress, mon anxiété</span></label>
+                        <label><input type="radio" name="profil" value="corps"><span>Ce que je ressens dans mon corps (souffle, cœur, ventre, tensions)</span></label>
+                    </div>
+                </fieldset>
                 <div style="margin-top:20px">
                     <button type="submit" class="pf-cta pf-cta--block" id="bouton-resultats">Voir mon score</button>
                     <p class="form-status" id="statut-questionnaire" role="alert"></p>
@@ -177,26 +200,83 @@
             </form>
         </section>
 
-        <!-- Étape 3 : le résultat -->
+        <!-- Étape 3 : le résultat. Textes validés par Etienne le 01/12/2026 (vault Comète : page-resultat-profils). -->
         <section id="etape-resultat" hidden>
-            <p class="pf-kicker">Ton résultat</p>
+            <p class="pf-kicker">Ton score de respiration</p>
             <div class="carte">
                 <p class="score" id="score">0<small> / 64</small></p>
-                <div class="bloc">
-                    <h2 id="titre-resultat"></h2>
-                    <p style="margin-top:10px" id="texte-resultat"></p>
+
+                <div class="bloc profil" data-profil="sommeil" hidden>
+                    <h2>Ta nuit se prépare le jour</h2>
+                    <p style="margin-top:10px">Tu m'as dit que c'était ton sommeil.</p>
+                    <p>Je le vois souvent en séance : ce que tu vis la journée va conditionner ta nuit. Ce que tu fais avant de t'endormir aussi. Comment tu respires, par exemple.</p>
+                    <p>Beaucoup de personnes respirent 14 ou 15 fois par minute sans le savoir, quand 8 à 10 suffisent. Et un corps qui reste en alerte le jour a du mal à lâcher la nuit.</p>
                 </div>
+                <div class="bloc profil" data-profil="stress" hidden>
+                    <h2>Un stress qui s'entretient tout seul</h2>
+                    <p style="margin-top:10px">Tu m'as dit que c'était ton stress.</p>
+                    <p>Quand le stress dure, il finit par s'installer dans tout le corps, jusque dans le souffle. On soupire, on reprend son air au milieu d'une phrase, on passe en apnée quelques secondes sans s'en rendre compte.</p>
+                    <p>Un système en alerte débouche sur de moins bonnes décisions. Et rebelote, le stress se réinstalle. C'est un cycle qui s'auto-entretient.</p>
+                    <p>Et tant qu'on ne régule pas ce souffle, on ne régule pas le système nerveux.</p>
+                </div>
+                <div class="bloc profil" data-profil="corps" hidden>
+                    <h2>Quand le corps passe en mode survie</h2>
+                    <p style="margin-top:10px">Tu m'as dit que c'était ce que tu ressens dans ton corps.</p>
+                    <p>Souvent, les personnes que j'accompagne ont déjà essayé plusieurs choses. Elles sont allées chez le kiné, ailleurs aussi, et ça n'a pas marché.</p>
+                    <p>Une respiration trop rapide met le système nerveux en alerte. Lui, il l'interprète comme : « ok, on passe en mode survie ».</p>
+                    <p>Alors je propose d'aller à la source, à la physiologie. On rétablit les bases.</p>
+                </div>
+
+                <div class="bloc">
+                    <p data-niveau="eleve" hidden>Ton score dépasse 23, le seuil à partir duquel on parle d'une respiration dysfonctionnelle. Ta façon de respirer entretient peut-être une partie de ce que tu ressens. Et ça se travaille.</p>
+                    <p data-niveau="limite" hidden>Ton score est entre 19 et 22, la zone limite : certaines études placent le seuil à 19, d'autres à 23. Ta respiration n'est peut-être pas le cœur du problème, mais elle peut jouer un rôle quand le stress monte.</p>
+                    <p data-niveau="bas" hidden>Ton score est sous 19. Ta respiration a l'air de bien faire son travail. Le BOLT te dira comment ton système nerveux encaisse le stress au quotidien.</p>
+                </div>
+
                 <div class="bloc" id="bloc-zones" hidden>
                     <p><strong>Ce qui ressort le plus chez toi :</strong></p>
                     <ul class="zones" id="zones"></ul>
                 </div>
-                <div class="bloc">
-                    <p><strong>Et maintenant ?</strong> Je t'envoie par mail deux petits tests de respiration. Fais-les avant d'écouter l'audio qui suivra : l'audio change ta respiration, et fausserait les tests.</p>
+
+                <div class="bloc etape-suivante">
+                    <h3>Et maintenant ? Ton BOLT, demain matin.</h3>
+                    <p>Je viens de t'envoyer un mail avec deux petits tests de respiration. Le premier, le BOLT, mesure ta tolérance au CO2. Concrètement, au stress.</p>
+                    <p>Fais-le le matin, au réveil, et avant d'écouter l'audio qui suivra : l'audio change ta respiration, et fausserait les tests.</p>
+                    <p>Un repère : sous 25 secondes, si tu te reconnais dans au moins deux de ces signes (souffle court, envie fréquente de reprendre ta respiration, impression de manquer d'air, apnées sans t'en rendre compte), il y a de fortes chances que ta respiration soit dysfonctionnelle.</p>
+                    <p>Réponds à mon mail avec ton chiffre, je le lirai.</p>
                 </div>
-                <p class="avertissement">Ce questionnaire est un outil de dépistage, pas un diagnostic. Un score élevé ne veut pas dire que quelque chose ne va pas : il dit que ta respiration mérite qu'on s'y intéresse. Si tu as des douleurs dans la poitrine, des palpitations ou des vertiges, parles-en d'abord à ton médecin.</p>
-            </div>
-            <div style="text-align:center;margin-top:28px">
-                <a class="pf-cta" href="/#contact">Découvrir Performance Fondamentale</a>
+
+                <div class="portes">
+                    <h3>Si tu ressens l'appel d'aller plus loin</h3>
+                    <p>Performance Fondamentale, c'est mon accompagnement : on part de tes mesures, et on travaille tout le système séance après séance.</p>
+                    <a class="pf-cta pf-cta--block" href="/#contact" data-sonde="cta">Candidater</a>
+
+                    <form id="form-appel" class="appel" novalidate>
+                        <p>Tu préfères d'abord en parler ? On peut s'appeler 15 minutes. Tu me racontes où tu en es, je te dis ce que je vois, et on regarde ensemble si je peux t'aider. Laisse ton numéro, on essaie de se joindre.</p>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="appel-prenom">Prénom</label>
+                                <input id="appel-prenom" type="text" autocomplete="given-name" maxlength="60">
+                            </div>
+                            <div class="form-field">
+                                <label for="appel-email">Mail</label>
+                                <input id="appel-email" type="email" autocomplete="email" maxlength="200" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="appel-telephone">Téléphone</label>
+                            <input id="appel-telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required>
+                        </div>
+                        <div class="pot" aria-hidden="true">
+                            <label for="appel-site">Site</label><input id="appel-site" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <button type="submit" class="pf-cta pf-cta--block" id="bouton-appel" data-sonde="cta">Je veux qu'on s'appelle</button>
+                        <p class="form-status" id="statut-appel" role="alert"></p>
+                    </form>
+                    <p class="appel-merci" id="appel-merci" hidden>Merci, c'est noté. On essaie de se joindre très vite.</p>
+                </div>
+
+                <p class="avertissement">Ce questionnaire est un outil de dépistage, pas un diagnostic. Un score élevé ne veut pas dire que quelque chose ne va pas : il dit que ta respiration mérite qu'on s'y intéresse. Si tu as des douleurs dans la poitrine, des palpitations ou des vertiges, parles-en d'abord à ton médecin. Et si tu prends un traitement, pour dormir ou pour l'anxiété, n'y change rien sans lui en parler.</p>
             </div>
         </section>
 
@@ -240,6 +320,7 @@
     var source = (params.get('utm_source') || '').slice(0, 100) || undefined;
     var campagne = (params.get('utm_campaign') || '').slice(0, 100) || undefined;
     var session = null;
+    var inscrit = { prenom: '', email: '' };
 
     function $(id) { return document.getElementById(id); }
     function montrer(id) {
@@ -274,7 +355,8 @@
     $('form-questionnaire').addEventListener('change', function () {
         var n = 0;
         QUESTIONS.forEach(function (_, i) { if (document.querySelector('input[name="q' + i + '"]:checked')) n++; });
-        $('progression').textContent = n + (n > 1 ? ' réponses' : ' réponse') + ' sur 16';
+        if (document.querySelector('input[name="profil"]:checked')) n++;
+        $('progression').textContent = n + (n > 1 ? ' réponses' : ' réponse') + ' sur 17';
     });
 
     // Étape 1 : l'inscription
@@ -300,6 +382,7 @@
             bouton.disabled = false;
             if (!r.ok) { statut.textContent = r.erreur || 'Un souci, réessaie dans un instant.'; return; }
             session = { membre: r.membre, passe: r.passe };
+            inscrit = { prenom: $('prenom').value.trim(), email: email };
             signal('cadeau_inscription');
             montrer('etape-questionnaire');
         }).catch(function () {
@@ -320,31 +403,24 @@
             total += v;
             zones[q[1]] += v;
         });
+        var choisi = document.querySelector('input[name="profil"]:checked');
+        if (!choisi) manque++;
+        var profil = choisi ? choisi.value : null;
         if (manque) { $('statut-questionnaire').textContent = 'Il te reste ' + manque + (manque > 1 ? ' questions' : ' question') + ' à remplir.'; return; }
         $('statut-questionnaire').textContent = '';
-        afficher(total, zones);
+        afficher(total, zones, profil);
         signal('cadeau_resultats');
         if (session) {
-            envoyer({ etape: 'resultats', membre: session.membre, passe: session.passe, total: total, zones: zones, site: $('site').value })
+            envoyer({ etape: 'resultats', membre: session.membre, passe: session.passe, total: total, zones: zones, profil: profil, site: $('site').value })
                 .catch(function () {});
         }
     });
 
-    function afficher(total, zones) {
+    function afficher(total, zones, profil) {
         $('score').innerHTML = total + '<small> / 64</small>';
-        var titre, texte;
-        if (total >= 23) {
-            titre = 'Ta respiration mérite qu\'on s\'y intéresse.';
-            texte = 'Ton score dépasse le seuil de 23, celui à partir duquel on parle d\'une respiration dysfonctionnelle. Concrètement, ta façon de respirer entretient peut-être une partie de ce que tu ressens : la fatigue, la tension, ce sentiment d\'être toujours en alerte. La bonne nouvelle, c\'est que ça se travaille.';
-        } else if (total >= 19) {
-            titre = 'Tu es dans la zone limite.';
-            texte = 'Ton score est entre 19 et 22. Certaines études placent le seuil à 19, d\'autres à 23. Ta respiration n\'est peut-être pas le cœur du problème, mais elle joue sûrement un rôle quand le stress monte.';
-        } else {
-            titre = 'Ta respiration ne semble pas te freiner.';
-            texte = 'Ton score est sous le seuil de 19. Ta respiration a l\'air de bien faire son travail. Les deux tests que je t\'envoie te diront si ton système nerveux encaisse bien le stress au quotidien.';
-        }
-        $('titre-resultat').textContent = titre;
-        $('texte-resultat').textContent = texte;
+        var niveau = total >= 23 ? 'eleve' : total >= 19 ? 'limite' : 'bas';
+        Array.prototype.forEach.call(document.querySelectorAll('[data-profil]'), function (el) { el.hidden = el.getAttribute('data-profil') !== profil; });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-niveau]'), function (el) { el.hidden = el.getAttribute('data-niveau') !== niveau; });
         var ul = $('zones');
         ul.innerHTML = '';
         Object.keys(zones).forEach(function (z) {
@@ -355,8 +431,54 @@
             }
         });
         $('bloc-zones').hidden = !ul.children.length;
+        $('appel-prenom').value = inscrit.prenom;
+        $('appel-email').value = inscrit.email;
         montrer('etape-resultat');
     }
+
+    // L'appel de 15 min : rangé comme une candidature dans l'espace de suivi d'Etienne
+    // (Comète Studio), qui lui écrit « Demande d'appel de 15 min ». FormSubmit en secours,
+    // comme le formulaire de candidature. Ni le score ni les réponses ne partent avec.
+    var CANDIDATURES = 'https://app.cometestudio.fr/api/candidatures/e62adc71288e5d639261ee94c99d3c8c';
+    var FORMSUBMIT = 'https://formsubmit.co/ajax/etienneyong@performancefondamentale.com';
+    $('form-appel').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var statut = $('statut-appel');
+        var prenom = $('appel-prenom').value.trim();
+        var email = $('appel-email').value.trim();
+        var telephone = $('appel-telephone').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { statut.textContent = 'Vérifie ton adresse mail.'; return; }
+        if (telephone.replace(/[^0-9]/g, '').length < 6) { statut.textContent = 'Laisse ton numéro pour qu\'on puisse s\'appeler.'; return; }
+        statut.textContent = '';
+        var bouton = $('bouton-appel');
+        bouton.disabled = true;
+        var fini = false, echecs = 0;
+        function reussi() { if (fini) return; fini = true; $('form-appel').hidden = true; $('appel-merci').hidden = false; signal('cadeau_appel'); }
+        function rate() { if (fini || ++echecs < 2) return; bouton.disabled = false; statut.textContent = 'Un souci d\'envoi. Écris-moi directement à etienneyong@performancefondamentale.com.'; }
+        var v = {};
+        try { v = JSON.parse(window.sessionStorage.getItem('pf-provenance')) || {}; } catch (err) { v = {}; }
+        var copie = {
+            prenom: prenom || undefined, email: email, telephone: telephone,
+            reponses: [{ q: 'Demande', r: 'Appel de 15 min' }, { q: 'Depuis', r: 'La page de résultat du test de respiration' }],
+            v: v, h: $('appel-site').value
+        };
+        fetch(CANDIDATURES, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(copie), keepalive: true })
+            .then(function (r) { return r.status === 200 ? r.json() : {}; })
+            .then(function (j) { if (j && j.recu === true) reussi(); else rate(); })
+            .catch(rate);
+        var secours = new FormData();
+        secours.append('_subject', "Demande d'appel de 15 min (test de respiration)");
+        secours.append('_template', 'table');
+        secours.append('_honey', $('appel-site').value);
+        secours.append('Prénom', prenom);
+        secours.append('Email', email);
+        secours.append('Téléphone', telephone);
+        secours.append('Demande', 'Appel de 15 min, depuis la page de résultat du test');
+        fetch(FORMSUBMIT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: secours, keepalive: true })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(reussi)
+            .catch(rate);
+    });
 })();
 </script>
 </body>
