@@ -574,6 +574,24 @@
         .testi-video { width: 100%; max-width: 440px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; box-shadow: 0 8px 40px rgba(22,1,46,.12); aspect-ratio: 16 / 9; position: relative; background: var(--pf-ink); }
         .testi-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         @media (max-width: 899px) { .testi-layout { grid-template-columns: 1fr; } .testi-video { max-width: 560px; } }
+        .pf-proof { padding-block: clamp(40px, 5vw, 64px); }
+        .pf-proof .section-head { margin-bottom: clamp(14px, 2vw, 22px); }
+        .pf-proof .section-head .pf-kicker { margin-bottom: 6px; }
+        .pf-proof__testi { max-width: 980px; margin: 0 auto; }
+        .pf-proof .testi-mark { display: none; }
+        .pf-proof .testi-quote { max-width: 920px; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.55; margin-bottom: 12px; }
+        .pf-proof .testi-slide { display: block; }
+        .pf-proof .testi-name, .pf-proof .testi-role { display: inline; }
+        .pf-proof .testi-name::after { content: ' · '; color: var(--pf-muted); }
+        .pf-proof .testi-controls { margin-top: 14px; gap: 16px; }
+        .pf-proof .testi-arrow { width: 36px; height: 36px; }
+        .pf-proof .testi-google { max-width: 980px; margin-top: 18px; padding-top: 14px; gap: 4px 24px; }
+        .pf-proof .testi-google .pf-link { min-height: 36px; }
+        .testi-google { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; margin: var(--stack-lg) auto 0; padding-top: 28px; border-top: 1px solid var(--pf-line); max-width: 1100px; }
+        .testi-google__label { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--pf-muted); }
+        .testi-google__stars { color: var(--pf-violet); letter-spacing: 2px; font-size: 15px; }
+        .testi-google .pf-link { border-bottom-color: var(--pf-line); min-height: 44px; }
+        .testi-google .pf-link:hover { border-bottom-color: var(--pf-violet); }
 
         /* ---------- FAQ ---------- */
         .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-items: start; }
@@ -794,6 +812,60 @@
             </div>
         </section>
 
+        <!-- Ils l'ont compris (preuve sociale courte, sans vidéo) -->
+        <section id="ils-l-ont-compris" class="section section--cream pf-proof">
+            <div class="container">
+                <div class="section-head center">
+                    <p class="pf-kicker">Témoignages</p>
+                    <h2>Ils l'ont compris</h2>
+                </div>
+                <div class="testi pf-proof__testi" aria-roledescription="carrousel" aria-label="Témoignages clients">
+                    <div class="testi-track" tabindex="0">
+                            <article class="testi-slide" aria-label="1 sur 6">
+                                <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+                                <p class="testi-quote">Je suis vraiment scotché par les résultats qui se maintiennent dans le temps ! C&rsquo;est incroyable comment ça m&rsquo;aide, j&rsquo;ai l&rsquo;impression d&rsquo;avoir appris à 33 ans comment fonctionne mon corps et comment respirer, je pense qu&rsquo;on devrait tous passer par là, d&rsquo;autant plus quand on a une vie stressante (entrepreneuriat, sport).</p>
+                                <span class="testi-name">Simon</span><span class="testi-role">Entrepreneur</span>
+                            </article>
+                            <article class="testi-slide" aria-label="2 sur 6">
+                                <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+                                <p class="testi-quote">Ce qui m&rsquo;a marquée dès le début, c&rsquo;est le sérieux de son approche et la qualité de son accueil. Étienne maîtrise parfaitement son sujet. Il sait trouver les mots justes, accompagne avec beaucoup de bienveillance, observe avec finesse nos réactions et reste toujours très disponible et à l&rsquo;écoute.</p>
+                                <span class="testi-name">Sophie</span><span class="testi-role">Kinésithérapeute</span>
+                            </article>
+                            <article class="testi-slide" aria-label="3 sur 6">
+                                <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+                                <p class="testi-quote">Je me sens beaucoup mieux physiquement et mentalement, la respiration me permet de mieux dormir et globalement d&rsquo;avoir un métabolisme plus performant, mon système nerveux est aussi plus résilient donc j&rsquo;absorbe mieux le stress.</p>
+                                <span class="testi-name">Simon</span><span class="testi-role">Entrepreneur</span>
+                            </article>
+                            <article class="testi-slide" aria-label="4 sur 6">
+                                <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+                                <p class="testi-quote">Dans mon quotidien, je gère beaucoup mieux certaines situations qui me freinaient auparavant. Je reconnais plus facilement mes émotions et je m&rsquo;autorise désormais à les vivre pleinement. Je me sens également plus libre d&rsquo;être moi-même, moins préoccupée par le regard des autres et avec la sensation d&rsquo;avancer, simplement.</p>
+                                <span class="testi-name">Sophie</span><span class="testi-role">Kinésithérapeute</span>
+                            </article>
+                            <article class="testi-slide" aria-label="5 sur 6">
+                                <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+                                <p class="testi-quote">En plus d&rsquo;une meilleure résistance au stress, j&rsquo;ai retrouvé de l&rsquo;inspiration et de la joie dans le travail ! C&rsquo;est de nouveau agréable de travailler alors que rien n&rsquo;a changé de ce côté-là, seulement la respiration, je ne pensais pas que les effets se feraient ressentir jusque là.</p>
+                                <span class="testi-name">Simon</span><span class="testi-role">Entrepreneur</span>
+                            </article>
+                            <article class="testi-slide" aria-label="6 sur 6">
+                                <span class="testi-mark" aria-hidden="true">&ldquo;</span>
+                                <p class="testi-quote">Mes performances sportives sont aussi bien meilleures, j&rsquo;ai plus d&rsquo;endurance et plus de force, je maintiens les efforts plus longtemps en dépensant moins d&rsquo;énergie, j&rsquo;ai l&rsquo;impression que la respiration me permet d&rsquo;optimiser l&rsquo;allocation de mon énergie dans mon corps pour la performance, c&rsquo;est impressionnant !</p>
+                                <span class="testi-name">Simon</span><span class="testi-role">Sportif Crossfit</span>
+                            </article>
+                    </div>
+                    <div class="testi-controls">
+                            <button class="testi-arrow" data-testi="prev" type="button" aria-label="Témoignage précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+                            <div class="testi-dots" data-testi="dots"></div>
+                            <button class="testi-arrow" data-testi="next" type="button" aria-label="Témoignage suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+                        </div>
+                </div>
+                <div class="testi-google">
+                    <span class="testi-google__label"><span class="testi-google__stars" aria-hidden="true">★★★★★</span>Avis vérifiés sur Google</span>
+                    <a class="pf-link" href="https://www.google.com/maps/place/?q=place_id:PLACE_ID" target="_blank" rel="noopener">Lire les avis Google →</a>
+                    <a class="pf-link" href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener">Laisser un avis →</a>
+                </div>
+            </div>
+        </section>
+
         <!-- Pain -->
         <section id="pain" class="section section--cream2">
             <div class="container">
@@ -1001,15 +1073,21 @@
                             </article>
                         </div>
                         <div class="testi-controls">
-                            <button class="testi-arrow" id="testiPrev" type="button" aria-label="Témoignage précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-                            <div class="testi-dots" id="testiDots"></div>
-                            <button class="testi-arrow" id="testiNext" type="button" aria-label="Témoignage suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+                            <button class="testi-arrow" id="testiPrev" data-testi="prev" type="button" aria-label="Témoignage précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+                            <div class="testi-dots" id="testiDots" data-testi="dots"></div>
+                            <button class="testi-arrow" id="testiNext" data-testi="next" type="button" aria-label="Témoignage suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
                         </div>
                     </div>
                     <div class="testi-video">
                         <iframe src="https://www.youtube.com/embed/EYLkfk1HE4E" title="Témoignage client — Performance Fondamentale" loading="lazy"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
+                </div>
+                <!-- Avis Google : remplacer PLACE_ID par l'identifiant de la fiche -->
+                <div class="testi-google">
+                    <span class="testi-google__label"><span class="testi-google__stars" aria-hidden="true">★★★★★</span>Avis vérifiés sur Google</span>
+                    <a class="pf-link" href="https://www.google.com/maps/place/?q=place_id:PLACE_ID" target="_blank" rel="noopener">Lire les avis Google →</a>
+                    <a class="pf-link" href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener">Laisser un avis →</a>
                 </div>
             </div>
         </section>
@@ -1217,10 +1295,10 @@
             measure(); place(); select('restaurer'); requestAnimationFrame(loop);
         })();
 
-        // ---- Témoignages (swipe horizontal natif) ----
-        (function () {
-            var track = $('#testiTrack'); if (!track) return;
-            var slides = $$('.testi-slide', track), dotsEl = $('#testiDots'), index = 0;
+        // ---- Témoignages (swipe horizontal natif, plusieurs carrousels) ----
+        $$('.testi').forEach(function (root) {
+            var track = $('.testi-track', root); if (!track) return;
+            var slides = $$('.testi-slide', track), dotsEl = $('[data-testi="dots"]', root), index = 0;
             slides.forEach(function (_, i) {
                 var d = document.createElement('button');
                 d.type = 'button'; d.className = 'testi-dot'; d.setAttribute('aria-label', 'Aller au témoignage ' + (i + 1));
@@ -1230,8 +1308,8 @@
             var dots = $$('.testi-dot', dotsEl);
             function paint() { dots.forEach(function (d, i) { d.classList.toggle('is-active', i === index); }); }
             function go(i) { index = (i + slides.length) % slides.length; track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); paint(); }
-            $('#testiNext').addEventListener('click', function () { go(index + 1); });
-            $('#testiPrev').addEventListener('click', function () { go(index - 1); });
+            $('[data-testi="next"]', root).addEventListener('click', function () { go(index + 1); });
+            $('[data-testi="prev"]', root).addEventListener('click', function () { go(index - 1); });
             var t;
             track.addEventListener('scroll', function () {
                 clearTimeout(t);
@@ -1239,7 +1317,7 @@
             }, { passive: true });
             track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); } });
             paint();
-        })();
+        });
 
         // ---- Qui suis-je : lire la suite (mobile) ----
         (function () {
