@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9 minutes pour relâcher : une pratique de respiration guidée · Performance Fondamentale</title>
+    <meta name="description" content="Un audio de 9 minutes pour laisser ton souffle ralentir, guidé par la voix d'Etienne Yong, kinésithérapeute et praticien en breathwork.">
+    <link rel="canonical" href="https://www.performancefondamentale.com/audio">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫁</text></svg>">
+    <meta property="og:title" content="9 minutes pour relâcher">
+    <meta property="og:description" content="Une pratique de respiration guidée, à écouter assis ou allongé.">
+    <meta property="og:image" content="https://www.performancefondamentale.com/og-image.png">
+    <style>
+        /* Repris de index.html (Performance Fondamentale v2) : mêmes tokens, mêmes composants. */
+        :root {
+            --pf-cream: #faf9f5; --pf-cream-2: #f5f4f1; --pf-ink: #16012E;
+            --pf-violet: #6300FF; --pf-violet-dark: #4B00C2; --pf-violet-pale: #F0EBFF; --pf-violet-soft: #D9C6FF;
+            --pf-text: #4f4a57; --pf-muted: #6f6a7a; --pf-line: #e8e7e3;
+            --gutter: clamp(20px, 5vw, 48px); --section-y: clamp(48px, 7vw, 96px);
+            --radius: clamp(14px, 2vw, 20px); --header-h: 64px;
+            --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+        body { font-family: var(--font); background: var(--pf-cream); color: var(--pf-ink); line-height: 1.6; overflow-x: clip; }
+        a { color: inherit; }
+        h1 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 300; line-height: 1.12; letter-spacing: -1px; }
+        h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 300; line-height: 1.2; letter-spacing: -0.5px; }
+        p { font-size: clamp(15.5px, 1.2vw, 17px); font-weight: 300; line-height: 1.75; color: var(--pf-text); }
+        p strong { color: var(--pf-ink); font-weight: 500; }
+        .pf-kicker { font-size: 11.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--pf-violet); font-weight: 500; margin-bottom: 14px; }
+        .container { width: 100%; max-width: 760px; margin: 0 auto; padding-inline: var(--gutter); }
+        .section { padding-block: var(--section-y); }
+
+        .site-header { position: sticky; top: 0; z-index: 100; background: rgba(250,249,245,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--pf-line); }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .logo { text-decoration: none; color: var(--pf-ink); display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+        .logo-main { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        .logo-main span { color: var(--pf-violet); }
+        .logo-sub { font-size: 10.5px; letter-spacing: 1px; color: var(--pf-muted); text-transform: uppercase; margin-top: 3px; }
+        .header-link { font-size: 12px; color: var(--pf-muted); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; }
+        .header-link:hover { color: var(--pf-violet); }
+
+        .pf-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 34px; background: var(--pf-violet); color: #fff; text-decoration: none; font: 500 14px/1.2 var(--font); letter-spacing: 0.6px; text-transform: uppercase; text-align: center; border-radius: 100px; border: none; cursor: pointer; transition: background .25s ease, transform .25s ease, box-shadow .25s ease; }
+        .pf-cta:hover { background: var(--pf-violet-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(99,0,255,.22); }
+        .pf-cta:focus-visible { outline: 2px solid var(--pf-violet); outline-offset: 3px; }
+        .pf-cta[disabled] { opacity: .6; cursor: wait; transform: none; box-shadow: none; }
+        .pf-cta--block { width: 100%; }
+
+        .carte { background: #fff; border: 1px solid var(--pf-line); border-radius: var(--radius); padding: clamp(22px, 4vw, 40px); }
+        .intro p + p { margin-top: 14px; }
+        .etapes { list-style: none; display: grid; gap: 10px; margin: 22px 0 0; }
+        .etapes li { display: flex; gap: 12px; align-items: baseline; font-weight: 300; color: var(--pf-text); font-size: 16px; }
+        .etapes b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--pf-violet-pale); color: var(--pf-violet); font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-field { display: flex; flex-direction: column; margin-bottom: 18px; min-width: 0; }
+        .form-field label { font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--pf-muted); margin-bottom: 8px; }
+        .form-field input { font: 300 16px/1.4 var(--font); color: var(--pf-ink); background: #fff; border: 1px solid var(--pf-line); border-radius: 10px; padding: 12px 14px; width: 100%; min-height: 48px; -webkit-appearance: none; appearance: none; }
+        .form-field input:focus { outline: none; border-color: var(--pf-violet); box-shadow: 0 0 0 3px rgba(99,0,255,.10); }
+        .coche { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; font-size: 14.5px; font-weight: 300; color: var(--pf-text); line-height: 1.55; cursor: pointer; }
+        .coche input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--pf-violet); }
+        .note { font-size: 13px; color: var(--pf-muted); line-height: 1.6; margin-top: 6px; }
+        .pot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .form-status { font-size: 14px; margin-top: 14px; min-height: 20px; color: #a3392b; }
+
+
+        .bloc + .bloc { margin-top: 22px; }
+        .avertissement { font-size: 13px; color: var(--pf-muted); border-left: 2px solid var(--pf-violet-soft); padding-left: 12px; margin-top: 26px; line-height: 1.6; }
+
+        .ecoute { margin-top: 24px; }
+        .suite { background: var(--pf-cream-2); border-radius: 12px; padding: clamp(16px, 3vw, 24px); margin-top: 28px; }
+        .suite h3 { font-size: 18px; font-weight: 500; color: var(--pf-ink); margin-bottom: 10px; }
+        .suite a { color: var(--pf-violet); font-weight: 500; }
+        #titre-ecoute:focus { outline: none; }
+        [hidden] { display: none !important; }
+        footer { background: var(--pf-ink); color: var(--pf-cream); padding: 36px var(--gutter); text-align: center; }
+        footer p { color: #9b8fb3; font-size: 14px; }
+        footer .small { font-size: 12px; margin-top: 8px; }
+        footer a { color: #9b8fb3; text-decoration: none; border-bottom: 1px solid #4B2E7A; }
+
+        @media (max-width: 640px) {
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .logo-sub { display: none; }
+            .logo-main { font-size: 11px; letter-spacing: 1.4px; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+    </style>
+    <!-- Mesure d'audience Sonde (Comète Studio) : sans cookie. Provenance de la visite, jointe aux candidatures. -->
+    <script src="https://app.cometestudio.fr/sonde.js" data-site="e62adc71288e5d639261ee94c99d3c8c" defer></script>
+    <script src="/provenance.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="/" class="logo" aria-label="Performance Fondamentale, accueil">
+            <span class="logo-main">Performance <span>Fondamentale</span></span>
+            <span class="logo-sub">par Etienne Yong</span>
+        </a>
+        <a class="header-link" href="/">Le programme</a>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container">
+
+        <section id="etape-inscription">
+            <div class="intro">
+                <p class="pf-kicker">Une pratique guidée, 9 minutes</p>
+                <h1>C'était quand, la dernière fois que tu as vraiment soufflé ?</h1>
+                <p style="margin-top:22px">Je te propose une pause de 9 minutes. Tu t'installes où tu veux, assis ou allongé. Tu suis ma voix, et tu laisses ton souffle ralentir.</p>
+                <p>Tu n'as rien à réussir.</p>
+                <p>C'est une petite partie de ce que je fais en accompagnement : on part du corps, on régule le système nerveux, et le reste suit.</p>
+            </div>
+
+            <form id="form-inscription" class="carte" style="margin-top:32px" novalidate>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="prenom">Prénom</label>
+                        <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60">
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Mail</label>
+                        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                    </div>
+                </div>
+                <div class="pot" aria-hidden="true">
+                    <label for="site">Site</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <label class="coche">
+                    <input type="checkbox" id="consentement-mails" required>
+                    <span>Je veux recevoir l'audio et les lettres d'Etienne par mail. Je peux me désinscrire à tout moment, en un clic.</span>
+                </label>
+                <p class="note">Ton prénom et ton mail sont gardés par Etienne Yong (PEACOCK SAS), tant que tu restes inscrit. <a href="/mentions-legales">Confidentialité</a>.</p>
+                <div style="margin-top:20px">
+                    <button type="submit" class="pf-cta pf-cta--block" id="bouton-inscription">Recevoir l'audio</button>
+                    <p class="form-status" id="statut-inscription" role="alert"></p>
+                </div>
+            </form>
+        </section>
+
+        <section id="etape-ecoute" hidden>
+            <p class="pf-kicker">Ton audio</p>
+            <h2 id="titre-ecoute" tabindex="-1">Installe-toi. C'est à toi.</h2>
+            <div class="carte" style="margin-top:24px">
+                <p>9 minutes, assis ou allongé, au calme. Pas au volant.</p>
+                <a class="pf-cta pf-cta--block ecoute" href="https://open.spotify.com/episode/1YUOvbF5ISW82Y0wXqQbob" target="_blank" rel="noopener">Écouter l'audio</a>
+                <p class="note" style="margin-top:14px">Il s'ouvre sur Spotify, sans compte. Je te l'envoie aussi par mail dans quelques minutes, pour que tu puisses y revenir.</p>
+
+                <div class="suite">
+                    <h3>Et après ?</h3>
+                    <p>Refais-le chaque jour pendant une semaine, et regarde si quelque chose bouge.</p>
+                    <p style="margin-top:10px">Et si tu veux savoir comment tu respires en ce moment, j'ai un questionnaire pour ça : 16 questions, 3 minutes. <a href="/test-respiration?utm_source=site&amp;utm_medium=audio">Faire le test</a></p>
+                </div>
+
+                <p class="avertissement">Si tu te sens mal pendant la pratique, arrête et reprends ta respiration normale. Cet audio ne remplace pas un avis médical. Si tu prends un traitement, n'y change rien sans en parler à ton médecin.</p>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <p>Performance Fondamentale par Etienne Yong</p>
+    <p class="small" style="margin-top:14px;"><a href="/mentions-legales">Mentions légales &amp; Politique de confidentialité</a></p>
+</footer>
+
+<script>
+(function () {
+    // L'adresse de la page dans le hub de Comète (/admin/cadeau, page « Audio »). À poser avant la mise en ligne.
+    var ADRESSE = 'https://app.cometestudio.fr/api/cadeau/JETON_A_POSER';
+
+    var params = new URLSearchParams(location.search);
+    var source = (params.get('utm_source') || '').slice(0, 100) || undefined;
+    var campagne = (params.get('utm_campaign') || '').slice(0, 100) || undefined;
+
+    function $(id) { return document.getElementById(id); }
+
+    $('form-inscription').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var statut = $('statut-inscription');
+        var email = $('email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { statut.textContent = 'Vérifie ton adresse mail.'; return; }
+        if (!$('consentement-mails').checked) { statut.textContent = 'Coche la case pour recevoir l\'audio.'; return; }
+        statut.textContent = '';
+        var bouton = $('bouton-inscription');
+        bouton.disabled = true;
+        fetch(ADRESSE, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+                etape: 'inscription',
+                email: email,
+                prenom: $('prenom').value.trim() || undefined,
+                consentement_mails: true,
+                consentement_resultats: false,
+                reabonner: true,
+                source: source,
+                campagne: campagne,
+                site: $('site').value
+            })
+        }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); }).then(function (r) {
+            bouton.disabled = false;
+            if (!r.ok) { statut.textContent = r.erreur || 'Un souci, réessaie dans un instant.'; return; }
+            (window.dataLayer = window.dataLayer || []).push({ event: 'cadeau_inscription' });
+            $('etape-inscription').hidden = true;
+            $('etape-ecoute').hidden = false;
+            window.scrollTo({ top: 0 });
+            $('titre-ecoute').focus({ preventScroll: true });
+        }).catch(function () {
+            bouton.disabled = false;
+            statut.textContent = 'Un souci de connexion, réessaie dans un instant.';
+        });
+    });
+})();
+</script>
+</body>
+</html>
