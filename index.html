@@ -11,14 +11,14 @@
     <!-- Open Graph (Réseaux sociaux) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Performance Fondamentale - Etienne Yong">
-    <meta property="og:description" content="Retrouvez votre performance durable en régulant votre système nerveux. Une approche minimaliste basée sur la reconnexion corps-esprit.">
+    <meta property="og:description" content="Retrouve ta performance durable en régulant ton système nerveux. Une approche minimaliste basée sur la reconnexion corps-esprit.">
     <meta property="og:url" content="https://www.performancefondamentale.com">
     <meta property="og:site_name" content="Performance Fondamentale">
     <meta property="og:image" content="https://www.performancefondamentale.com/og-image.png">
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Performance Fondamentale - Etienne Yong">
-    <meta name="twitter:description" content="Retrouvez votre performance durable en régulant votre système nerveux.">
+    <meta name="twitter:description" content="Retrouve ta performance durable en régulant ton système nerveux.">
     <meta name="twitter:image" content="https://www.performancefondamentale.com/og-image.png">
     <!-- Canonical URL -->
     <link rel="canonical" href="https://www.performancefondamentale.com">
@@ -106,7 +106,7 @@
               "name": "En quoi consiste une session 1:1 ?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action de breathwork adapté à vos objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable."
+                "text": "Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action de breathwork adapté à tes objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable."
               }
             },
             {
@@ -300,63 +300,59 @@
             .hero-actions .pf-link { margin-inline: auto; }
         }
 
-        /* ---------- Système (9 piliers) ---------- */
+        /* ---------- Système (pyramide inversée) ---------- */
         .system {
-            display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
             gap: var(--stack-lg); align-items: center;
         }
-        .system-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin: 0 auto; }
-        .system-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-        .system-lines line {
-            stroke: rgba(250,249,245,.35); stroke-width: 1.2; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke;
-            animation: connectionPulse 4s ease-in-out infinite; transition: stroke .35s ease;
+        /* Cône de particules : respiration 10 s — inspire 4 s, pause 1 s, expire 5 s */
+        .cone { position: relative; width: 100%; max-width: 640px; margin: 0 auto; touch-action: pan-y; }
+        .cone canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .cone .pyr-node {
+            position: absolute; left: 0; top: 0; z-index: 2; will-change: transform, opacity;
+            background: none; border: none; padding: 6px 4px 9px; cursor: pointer; white-space: nowrap;
+            color: rgba(250,249,245,.9); font: 300 clamp(13px, 1.3vw, 15.5px)/1.2 var(--font); letter-spacing: .4px;
+            text-shadow: 0 0 8px #16012E, 0 0 16px #16012E;
+            transition: color .3s ease; -webkit-tap-highlight-color: transparent;
         }
-        .system-lines line.is-active { stroke: var(--pf-violet-soft); animation: none; opacity: 1; }
-        @keyframes connectionPulse { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
-        .system-core {
-            position: absolute; left: 50%; top: 50%; width: 19%; aspect-ratio: 1; translate: -50% -50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: clamp(11px, 1.4vw, 13px); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+        .cone .pyr-node::after {
+            content: ''; position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; border-radius: 50%;
+            background: var(--pf-violet-soft); box-shadow: 0 0 8px var(--pf-violet); transform: translateX(-50%) scale(0); transition: transform .3s ease;
         }
-        .system-core::before {
-            content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--pf-violet); z-index: -1;
-            box-shadow: 0 0 40px rgba(99,0,255,.55);
-            animation: breathing 4s ease-in-out infinite;
+        .cone .pyr-node:hover { color: #fff; }
+        .cone .pyr-node.is-active { color: #fff; text-shadow: 0 0 10px #16012E, 0 0 18px rgba(160,110,255,.95); }
+        .cone .pyr-node.is-active::after { transform: translateX(-50%) scale(1); }
+        .cone .pyr-node:focus-visible { outline: 1px solid var(--pf-violet-soft); outline-offset: 2px; border-radius: 4px; }
+        .cone-toi { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        /* ---------- Respire (interlude après le hero) ---------- */
+        .respire { padding-block: clamp(48px, 7vw, 96px); overflow: hidden; }
+        .respire-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "text cone" "foot cone"; column-gap: var(--stack-lg); align-items: end; max-width: 1000px; margin: 0 auto; }
+        .respire-text { grid-area: text; } .respire-foot { grid-area: foot; align-self: start; } .cone--ambient { grid-area: cone; align-self: center; }
+        .respire h2 { margin-bottom: 16px; }
+        .respire-text p { color: var(--pf-on-ink); max-width: 420px; }
+        .respire-cue { margin-top: clamp(24px, 3vw, 36px); max-width: 300px; }
+        .respire-cue__word { font-size: clamp(30px, 3.6vw, 42px); font-weight: 300; color: var(--pf-cream); letter-spacing: -.5px; transition: opacity .5s ease; }
+        .respire-cue__bar { height: 1px; background: rgba(250,249,245,.18); margin-top: 14px; position: relative; overflow: hidden; }
+        .respire-cue__bar span { position: absolute; inset: 0; background: var(--pf-violet-soft); transform-origin: left; transform: scaleX(0); }
+        .respire-cue__meta { white-space: nowrap; font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--pf-on-ink); margin-top: 10px; opacity: .7; }
+        .cone--ambient { max-width: 380px; }
+        .respire-link { margin-top: 18px; color: var(--pf-violet-soft) !important; }
+        .respire-link:hover { color: #fff !important; }
+        @media (max-width: 767px) {
+            .respire-grid { grid-template-columns: 1fr; grid-template-areas: "text" "cone" "foot"; row-gap: 4px; text-align: center; }
+            .respire-cue { margin-top: 0; }
+            .respire-text p, .respire-cue { margin-inline: auto; }
+            .cone--ambient { max-width: 300px; }
         }
-        .system-core { z-index: 1; isolation: isolate; }
-        @keyframes breathing { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.18); opacity: 1; } }
-        .system-node {
-            position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
-            width: 22%; aspect-ratio: 1; translate: -50% -50%;
-            display: flex; align-items: center; justify-content: center; text-align: center;
-            border: none; background: none; cursor: pointer; isolation: isolate;
-            font: 500 clamp(10.5px, 1.25vw, 13px)/1.1 var(--font); letter-spacing: .2px; color: var(--pf-ink);
-            animation: var(--float) var(--dur) ease-in-out infinite;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .system-node::before {
-            content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1;
-            background: var(--pf-cream); opacity: .62;
-            border: 1px solid rgba(250,249,245,.4);
-            animation: itemBreathing 4s ease-in-out infinite;
-            transition: background .35s ease, opacity .35s ease, box-shadow .35s ease;
-        }
-        .system-node:hover::before { opacity: .9; }
-        .system-node.is-active { color: #fff; }
-        .system-node.is-active::before { background: var(--pf-violet); opacity: 1; border-color: var(--pf-violet); box-shadow: 0 0 28px rgba(99,0,255,.6); }
-        .system-node:focus-visible { outline: none; }
-        .system-node:focus-visible::before { box-shadow: 0 0 0 3px var(--pf-violet-soft); }
-        @keyframes itemBreathing { 0%,100% { transform: scale(.9); } 50% { transform: scale(1.04); } }
-        @keyframes float1 { 0%,100% { transform: translate(0,0); } 25% { transform: translate(4px,-3px); } 50% { transform: translate(-2px,4px); } 75% { transform: translate(3px,2px); } }
-        @keyframes float2 { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-3px,4px); } 50% { transform: translate(4px,-2px); } 75% { transform: translate(-2px,-3px); } }
-        @keyframes float3 { 0%,100% { transform: translate(0,0); } 25% { transform: translate(2px,3px); } 50% { transform: translate(-3px,-4px); } 75% { transform: translate(4px,-1px); } }
-        @keyframes float4 { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-4px,-2px); } 50% { transform: translate(3px,4px); } 75% { transform: translate(-3px,1px); } }
+        .cone-read { margin-top: 6px; text-align: center; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--pf-on-ink); }
+        .cone-cue { color: var(--pf-violet-soft); display: inline-block; min-width: 5.5em; text-align: left; margin-left: 4px; transition: opacity .6s; }
         .system-detail { position: relative; min-height: 210px; }
         .system-hint { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--pf-on-ink); margin-bottom: 18px; opacity: .8; }
         .system-hint .touch { display: none; }
         @media (hover: none) { .system-hint .touch { display: inline; } .system-hint .mouse { display: none; } }
         .element-detail { display: none; }
         .element-detail.active { display: block; animation: fadeIn .35s ease; }
+        .element-layer { font-size: 11px !important; letter-spacing: 2px; text-transform: uppercase; color: var(--pf-violet-soft) !important; margin-bottom: 6px; }
         .element-title { font-size: clamp(24px, 2.6vw, 32px); font-weight: 400; color: var(--pf-cream); margin-bottom: 12px; }
         .element-description { color: var(--pf-on-ink); margin-bottom: 10px; max-width: 520px; }
         .detail-nav { display: flex; gap: 10px; margin-top: 18px; }
@@ -369,8 +365,7 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
         @media (max-width: 899px) {
             .system { grid-template-columns: 1fr; gap: 28px; }
-            .system-stage { max-width: 440px; }
-            .system-detail { min-height: 230px; text-align: left; }
+            .system-detail { min-height: 230px; }
         }
 
         /* ---------- Pain ---------- */
@@ -691,9 +686,9 @@
             </nav>
         </div>
         <nav class="mobile-menu" id="mobileMenu" aria-label="Sections de la page">
-            <a href="#schema">Le système</a>
-            <a href="#pain">Votre situation</a>
+            <a href="#pain">Ta situation</a>
             <a href="#pf-phases">La méthode en 3 phases</a>
+            <a href="#schema">Le système</a>
             <a href="#tarifs">Programme &amp; tarif</a>
             <a href="#qui-suis-je">Qui suis-je</a>
             <a href="#testimonial">Témoignages</a>
@@ -712,102 +707,37 @@
                     <p class="lead">Par le sommeil, la régulation du système nerveux et la respiration basée sur la science.</p>
                     <div class="hero-actions">
                         <a href="#contact" class="pf-cta">Candidater</a>
-                        <a href="#schema" class="pf-link">Découvrir l'approche <span aria-hidden="true">↓</span></a>
+                        <a href="#pain" class="pf-link">Découvrir l'approche <span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
             </div>
             <div class="hero-media">
                 <img src="etienne.jpg" alt="Etienne Yong - Performance Fondamentale" width="1200" height="1500" fetchpriority="high">
             </div>
-            <button class="scroll-indicator" type="button" data-scroll="schema" aria-label="Descendre pour découvrir">
+            <button class="scroll-indicator" type="button" data-scroll="respire" aria-label="Descendre pour découvrir">
                 <span>Découvrir</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 7 12 13 6 7"></polyline></svg>
             </button>
         </section>
 
-        <!-- Vous êtes un système -->
-        <section id="schema" class="section section--ink">
+        <!-- Respire : interlude sensoriel (cône seul, sans mots) -->
+        <section id="respire" class="section section--ink respire">
             <div class="container">
-                <div class="section-head center">
-                    <p class="pf-kicker pf-kicker--light">9 piliers · 1 système</p>
-                    <h2>Vous êtes un système</h2>
-                </div>
-                <div class="system">
-                    <div class="system-stage" role="group" aria-label="Schéma interactif : les 9 piliers du système">
-                        <svg class="system-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                            <line x1="50" y1="50" x2="50"   y2="12"   data-for="serenite"/>
-                            <line x1="50" y1="50" x2="74.4" y2="20.9" data-for="emotion"/>
-                            <line x1="50" y1="50" x2="87.4" y2="43.4" data-for="securite"/>
-                            <line x1="50" y1="50" x2="82.9" y2="69"   data-for="clarte"/>
-                            <line x1="50" y1="50" x2="63"   y2="85.7" data-for="resilience"/>
-                            <line x1="50" y1="50" x2="37"   y2="85.7" data-for="conscience"/>
-                            <line x1="50" y1="50" x2="17.1" y2="69"   data-for="performance"/>
-                            <line x1="50" y1="50" x2="12.6" y2="43.4" data-for="controle"/>
-                            <line x1="50" y1="50" x2="25.6" y2="20.9" data-for="regulation"/>
-                        </svg>
-                        <div class="system-core" aria-hidden="true">Vous</div>
-                        <button class="system-node" type="button" data-item="serenite"    aria-pressed="true"  style="--x:50;--y:12;--float:float1;--dur:6s">Sérénité</button>
-                        <button class="system-node" type="button" data-item="emotion"     aria-pressed="false" style="--x:74.4;--y:20.9;--float:float2;--dur:7s">Émotion</button>
-                        <button class="system-node" type="button" data-item="securite"    aria-pressed="false" style="--x:87.4;--y:43.4;--float:float3;--dur:6.5s">Sécurité</button>
-                        <button class="system-node" type="button" data-item="clarte"      aria-pressed="false" style="--x:82.9;--y:69;--float:float4;--dur:7.5s">Clarté</button>
-                        <button class="system-node" type="button" data-item="resilience"  aria-pressed="false" style="--x:63;--y:85.7;--float:float1;--dur:6s">Résilience</button>
-                        <button class="system-node" type="button" data-item="conscience"  aria-pressed="false" style="--x:37;--y:85.7;--float:float2;--dur:7s">Conscience</button>
-                        <button class="system-node" type="button" data-item="performance" aria-pressed="false" style="--x:17.1;--y:69;--float:float3;--dur:6.5s">Performance</button>
-                        <button class="system-node" type="button" data-item="controle"    aria-pressed="false" style="--x:12.6;--y:43.4;--float:float4;--dur:7.5s">Contrôle</button>
-                        <button class="system-node" type="button" data-item="regulation"  aria-pressed="false" style="--x:25.6;--y:20.9;--float:float1;--dur:6s">Régulation</button>
+                <div class="respire-grid">
+                    <div class="respire-text">
+                        <p class="pf-kicker pf-kicker--light">Avant de lire</p>
+                        <h2>Respire avec lui.</h2>
+                        <p>Le soupir physiologique : une grande inspiration, une deuxième plus courte pour remplir à fond, puis un long soupir. Un seul cycle suffit pour sentir ton système nerveux redescendre.</p>
                     </div>
-                    <div class="system-detail" aria-live="polite">
-                        <p class="system-hint"><span class="mouse">Survolez un pilier pour l'explorer</span><span class="touch">Touchez un pilier pour l'explorer</span></p>
-                        <div id="serenite" class="element-detail active">
-                            <h3 class="element-title">Sérénité</h3>
-                            <p class="element-description">La sérénité est l'état fondamental d'absence de turbulence interne. C'est quand votre système nerveux trouve son repos naturel, sans lutte, sans effort forcé.</p>
-                            <p class="element-description">Dans notre approche, la sérénité n'est pas une performance à atteindre, mais un retour à ce qui est déjà présent quand nous cessons de nous agiter.</p>
+                    <div class="respire-foot">
+                        <div class="respire-cue" aria-hidden="true">
+                            <div class="respire-cue__word">Inspire</div>
+                            <div class="respire-cue__bar"><span></span></div>
+                            <div class="respire-cue__meta">2 inspirations · pause · long soupir</div>
                         </div>
-                        <div id="emotion" class="element-detail">
-                            <h3 class="element-title">Émotion</h3>
-                            <p class="element-description">Les émotions sont les messagers de votre corps. Elles ne sont ni bonnes ni mauvaises - elles sont des signaux importants.</p>
-                            <p class="element-description">Le chemin vers la santé passe par l'écoute authentique de vos émotions, pas par leur contrôle ou leur suppression.</p>
-                        </div>
-                        <div id="securite" class="element-detail">
-                            <h3 class="element-title">Sécurité</h3>
-                            <p class="element-description">La sécurité du corps est le fondement de tout. Votre système nerveux doit se sentir sûr pour se détendre et se régénérer vraiment.</p>
-                            <p class="element-description">Cette sécurité vient de la confiance dans votre respiration, votre enracinement, votre présence.</p>
-                        </div>
-                        <div id="clarte" class="element-detail">
-                            <h3 class="element-title">Clarté</h3>
-                            <p class="element-description">La clarté mentale émerge quand le bruit interne s'apaise. C'est la vision nette de ce qui est, sans le filtre des interprétations.</p>
-                            <p class="element-description">Respirer consciemment crée l'espace pour que la clarté émerge naturellement.</p>
-                        </div>
-                        <div id="resilience" class="element-detail">
-                            <h3 class="element-title">Résilience</h3>
-                            <p class="element-description">La résilience n'est pas la capacité à supporter plus. C'est la capacité de votre système à se rétablir rapidement.</p>
-                            <p class="element-description">Un corps qui respire correctement se récupère mieux. Un esprit calme rebondit plus vite.</p>
-                        </div>
-                        <div id="conscience" class="element-detail">
-                            <h3 class="element-title">Conscience</h3>
-                            <p class="element-description">La conscience du moment présent est votre ancre. C'est quand vous êtes vraiment ici, dans votre corps, dans votre respiration.</p>
-                            <p class="element-description">C'est là que la transformation commence - pas dans l'idée, mais dans la présence.</p>
-                        </div>
-                        <div id="performance" class="element-detail">
-                            <h3 class="element-title">Performance</h3>
-                            <p class="element-description">La vraie performance émerge du repos, pas de l'effort. Quand votre corps est régulé, vos capacités se déploient naturellement.</p>
-                            <p class="element-description">Ralentir pour accélérer. C'est le paradoxe du champion.</p>
-                        </div>
-                        <div id="controle" class="element-detail">
-                            <h3 class="element-title">Contrôle</h3>
-                            <p class="element-description">Le vrai contrôle vient de la libération, pas de la rigidité. C'est l'équilibre entre l'intention et l'abandon.</p>
-                            <p class="element-description">Votre respiration vous montre le chemin - elle est à la fois consciente et involontaire.</p>
-                        </div>
-                        <div id="regulation" class="element-detail">
-                            <h3 class="element-title">Régulation</h3>
-                            <p class="element-description">La régulation est l'intelligence innée de votre corps. C'est sa capacité naturelle à s'auto-équilibrer.</p>
-                            <p class="element-description">Votre travail n'est pas de forcer, mais de permettre à ce processus de fonctionner pleinement.</p>
-                        </div>
-                        <div class="detail-nav">
-                            <button type="button" data-step="-1" aria-label="Pilier précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-                            <button type="button" data-step="1" aria-label="Pilier suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-                        </div>
+                        <a href="#ils-l-ont-compris" class="pf-link respire-link">Continuer <span aria-hidden="true">↓</span></a>
                     </div>
+                    <div class="cone cone--ambient" aria-hidden="true"><canvas></canvas><span class="cone-toi">Toi</span></div>
                 </div>
             </div>
         </section>
@@ -821,47 +751,47 @@
                 </div>
                 <div class="testi pf-proof__testi" aria-roledescription="carrousel" aria-label="Témoignages clients">
                     <div class="testi-track" tabindex="0">
-                            <article class="testi-slide" aria-label="1 sur 8">
+                            <article class="testi-slide" aria-label="1 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Je suis vraiment scotché par les résultats qui se maintiennent dans le temps ! C&rsquo;est incroyable comment ça m&rsquo;aide, j&rsquo;ai l&rsquo;impression d&rsquo;avoir appris à 33 ans comment fonctionne mon corps et comment respirer, je pense qu&rsquo;on devrait tous passer par là, d&rsquo;autant plus quand on a une vie stressante (entrepreneuriat, sport).</p>
                                 <span class="testi-name">Simon</span><span class="testi-role">Entrepreneur</span>
                             </article>
-                            <article class="testi-slide" aria-label="2 sur 8">
+                            <article class="testi-slide" aria-label="2 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Ce qui m&rsquo;a marquée dès le début, c&rsquo;est le sérieux de son approche et la qualité de son accueil. Étienne maîtrise parfaitement son sujet. Il sait trouver les mots justes, accompagne avec beaucoup de bienveillance, observe avec finesse nos réactions et reste toujours très disponible et à l&rsquo;écoute.</p>
                                 <span class="testi-name">Sophie</span><span class="testi-role">Kinésithérapeute</span>
                             </article>
-                           <article class="testi-slide" aria-label="3 sur 8">
+                           <article class="testi-slide" aria-label="3 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Il y a un vrai aspect pédagogique, faire ces 8 séances ça m'a éduquée sur mon corps, ses besoins, ses moyens d'expression, ses fonctionnements internes.</p>
                                 <span class="testi-name">Chloé</span><span class="testi-role">Spectacle</span>
                             </article>
-                          <article class="testi-slide" aria-label="4 sur 8">
+                          <article class="testi-slide" aria-label="4 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Une amélioration plus « physique » puisque le système nerveux est sorti « du mode survie ». La progressions douce et respectueuse de mon état grace aux exercices proposés ouvre progressivement le champ des possibles à de nouveaux challenges physiques  concretisables.</p>
                                 <span class="testi-name">Dior</span><span class="testi-role">Entrepreneur</span>
                             </article>
-                         <article class="testi-slide" aria-label="4 sur 8">
+                         <article class="testi-slide" aria-label="5 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Son approche est d'une grande rigueur scientifique, tout en restant très pragmatique et parfaitement adaptée à chaque personne. Le suivi est personnalisé, les explications sont claires et les exercices évoluent en fonction des progrès. Les résultats ont été au rendez-vous, bien au-delà de mes attentes.</p>
                                 <span class="testi-name">Floriane</span><span class="testi-role"></span>
                             </article>
-                            <article class="testi-slide" aria-label="5 sur 8">
+                            <article class="testi-slide" aria-label="6 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Je me sens beaucoup mieux physiquement et mentalement, la respiration me permet de mieux dormir et globalement d&rsquo;avoir un métabolisme plus performant, mon système nerveux est aussi plus résilient donc j&rsquo;absorbe mieux le stress.</p>
                                 <span class="testi-name">Simon</span><span class="testi-role">Entrepreneur</span>
                             </article>
-                            <article class="testi-slide" aria-label="6 sur 8">
+                            <article class="testi-slide" aria-label="7 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Dans mon quotidien, je gère beaucoup mieux certaines situations qui me freinaient auparavant. Je reconnais plus facilement mes émotions et je m&rsquo;autorise désormais à les vivre pleinement. Je me sens également plus libre d&rsquo;être moi-même, moins préoccupée par le regard des autres et avec la sensation d&rsquo;avancer, simplement.</p>
                                 <span class="testi-name">Sophie</span><span class="testi-role">Kinésithérapeute</span>
                             </article>
-                            <article class="testi-slide" aria-label="7 sur 8">
+                            <article class="testi-slide" aria-label="8 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">En plus d&rsquo;une meilleure résistance au stress, j&rsquo;ai retrouvé de l&rsquo;inspiration et de la joie dans le travail ! C&rsquo;est de nouveau agréable de travailler alors que rien n&rsquo;a changé de ce côté-là, seulement la respiration, je ne pensais pas que les effets se feraient ressentir jusque là.</p>
                                 <span class="testi-name">Simon</span><span class="testi-role">Entrepreneur</span>
                             </article>
-                            <article class="testi-slide" aria-label="8 sur 8">
+                            <article class="testi-slide" aria-label="9 sur 9">
                                 <span class="testi-mark" aria-hidden="true">&ldquo;</span>
                                 <p class="testi-quote">Mes performances sportives sont aussi bien meilleures, j&rsquo;ai plus d&rsquo;endurance et plus de force, je maintiens les efforts plus longtemps en dépensant moins d&rsquo;énergie, j&rsquo;ai l&rsquo;impression que la respiration me permet d&rsquo;optimiser l&rsquo;allocation de mon énergie dans mon corps pour la performance, c&rsquo;est impressionnant !</p>
                                 <span class="testi-name">Simon</span><span class="testi-role">Sportif Crossfit</span>
@@ -885,14 +815,14 @@
         <section id="pain" class="section section--cream2">
             <div class="container">
                 <h2 class="pf-pain-title">Pris dans le cycle du stress et de l'épuisement&nbsp;?</h2>
-                <p class="lead pain-intro">Vous tournez à plein régime depuis des années — et ça a toujours marché. Vous faites tout pour rester en bonne santé : sport, yoga, méditation, alimentation. Pourtant, la performance s'éloigne.</p>
+                <p class="lead pain-intro">Tu tournes à plein régime depuis des années — et ça a toujours marché. Tu fais tout pour rester en bonne santé : sport, yoga, méditation, alimentation. Pourtant, la performance s'éloigne.</p>
                 <div class="pf-challenges-card">
-                    <p class="pf-challenges-kicker">Vous reconnaissez peut-être ces signaux :</p>
+                    <p class="pf-challenges-kicker">Tu reconnais peut-être ces signaux :</p>
                     <div class="pf-challenges-grid">
                         <div class="pf-challenge">
                             <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="18" height="8" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="11" width="4" height="2" fill="currentColor" stroke="none"/></svg></div>
                             <h3>Énergie qui s'effrite</h3>
-                            <p>Une fatigue constante qui vous empêche de performer à votre niveau — et d'être présent pour vos proches.</p>
+                            <p>Une fatigue constante qui t'empêche de performer à ton niveau — et d'être présent pour tes proches.</p>
                         </div>
                         <div class="pf-challenge">
                             <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></div>
@@ -902,17 +832,17 @@
                         <div class="pf-challenge">
                             <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 7 12 10 5 14 19 17 12 22 12"/></svg></div>
                             <h3>Alerte permanente</h3>
-                            <p>Vous « gérez », mais derrière c'est le chaos. Le sommeil ne répare plus, le stress s'accumule, l'épuisement n'est pas loin.</p>
+                            <p>Tu « gères », mais derrière c'est le chaos. Le sommeil ne répare plus, le stress s'accumule, l'épuisement n'est pas loin.</p>
                         </div>
                         <div class="pf-challenge">
                             <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5a4 4 0 0 0 0 8h4"/><path d="M15 7h4a4 4 0 0 1 0 8h-4"/><line x1="12" y1="9" x2="12" y2="10"/><line x1="12" y1="13" x2="12" y2="14"/></svg></div>
                             <h3>Corps et esprit séparés</h3>
-                            <p>Vous optimisez le corps d'un côté, le mental de l'autre. Deux systèmes en parallèle — jamais ensemble.</p>
+                            <p>Tu optimises le corps d'un côté, le mental de l'autre. Deux systèmes en parallèle — jamais ensemble.</p>
                         </div>
                     </div>
                 </div>
                 <div class="pain-punch">
-                    <p class="big">Le problème, ce n'est pas ce que vous entreprenez. <strong>C'est votre système nerveux.</strong></p>
+                    <p class="big">Le problème, ce n'est pas ce que tu entreprends. <strong>C'est ton système nerveux.</strong></p>
                     <p>Il est en surcharge, bloqué en mode alerte permanent. Et tant qu'il le reste, aucune technique de productivité, aucune nuit de sommeil, aucune semaine de repos ne changera vraiment la donne.</p>
                 </div>
             </div>
@@ -923,10 +853,10 @@
             <div class="container">
                 <div class="pf-disso-layout">
                     <div class="pf-disso-text">
-                        <p class="open">Vous avez tout essayé — <strong>et vous avez bien fait.</strong></p>
-                        <p>Coaching mental, développement personnel, cohérence cardiaque, yoga, retraites, cardio intense… Ça aide, ça marche — temporairement. Car au fond, vous le savez : vous traitez le mental d'un côté, le corps de l'autre.</p>
+                        <p class="open">Tu as tout essayé — <strong>et tu as bien fait.</strong></p>
+                        <p>Coaching mental, développement personnel, cohérence cardiaque, yoga, retraites, cardio intense… Ça aide, ça marche — temporairement. Car au fond, tu le sais : tu traites le mental d'un côté, le corps de l'autre.</p>
                         <p class="key">C'est de la dissociation corps-esprit.</p>
-                        <p>Ce qui vous manque, ce n'est pas un meilleur coach ou le programme ultime. <strong>C'est le pont entre les deux</strong> : un système nerveux qui transforme l'effort mental en signal physique clair, et la récupération physique en clarté mentale réelle.</p>
+                        <p>Ce qui te manque, ce n'est pas un meilleur coach ou le programme ultime. <strong>C'est le pont entre les deux</strong> : un système nerveux qui transforme l'effort mental en signal physique clair, et la récupération physique en clarté mentale réelle.</p>
                         <p class="key">C'est exactement ce que Performance Fondamentale (re)construit.</p>
                     </div>
                     <div class="pf-bridge" role="img" aria-label="Le système nerveux est le pont entre le corps et l'esprit">
@@ -944,8 +874,8 @@
         <section class="section section--cream2">
             <div class="container">
                 <div class="system-claim">
-                    <h2>Vous n'avez pas un problème de motivation. <span>Vous avez un problème de système.</span></h2>
-                    <p>Votre corps est un système. Comme une entreprise, comme une équipe — des fondations, des processus de régulation, une capacité à encaisser les chocs. Si votre système nerveux tourne en surrégime, vous construisez sur du sable.</p>
+                    <h2>Tu n'as pas un problème de motivation. <span>Tu as un problème de système.</span></h2>
+                    <p>Ton corps est un système. Comme une entreprise, comme une équipe — des fondations, des processus de régulation, une capacité à encaisser les chocs. Si ton système nerveux tourne en surrégime, tu construis sur du sable.</p>
                     <p class="key">La performance durable n'est pas un objectif à atteindre. C'est le résultat naturel d'un système qui fonctionne.</p>
                 </div>
                 <div class="cta-row"><a href="#contact" class="pf-cta">Candidater</a></div>
@@ -957,7 +887,7 @@
             <div class="container">
                 <h2 class="pf-phases__title">Performance Fondamentale agit en 3 phases</h2>
                 <div class="pf-phases__layout">
-                    <div class="pf-phases__stage" aria-label="Les trois phases : sélectionnez une phase pour voir sa description">
+                    <div class="pf-phases__stage" aria-label="Les trois phases : sélectionne une phase pour voir sa description">
                         <div class="pf-phases__ring"></div>
                         <button class="pf-phases__node" type="button" data-phase="restaurer" aria-pressed="false">Restaurer</button>
                         <button class="pf-phases__node" type="button" data-phase="reguler" aria-pressed="false">Réguler</button>
@@ -967,11 +897,115 @@
                         <p class="pf-phases__step">Phase 1 / 3</p>
                         <div class="pf-phases__tick"></div>
                         <h3 class="pf-phases__phase-name">Restaurer</h3>
-                        <p class="pf-phases__phase-text">Rétablir la connexion entre votre corps et votre esprit. Que votre système nerveux se sente à nouveau en sécurité.</p>
+                        <p class="pf-phases__phase-text">Rétablir la connexion entre ton corps et ton esprit. Que ton système nerveux se sente à nouveau en sécurité.</p>
                         <div class="pf-phases__tabs" role="tablist" aria-label="Phases">
                             <button type="button" role="tab" data-phase="restaurer" aria-selected="true">1 · Restaurer</button>
                             <button type="button" role="tab" data-phase="reguler" aria-selected="false">2 · Réguler</button>
                             <button type="button" role="tab" data-phase="construire" aria-selected="false">3 · Construire</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tu es un système (pyramide inversée) -->
+        <section id="schema" class="section section--ink">
+            <div class="container">
+                <div class="section-head center">
+                    <p class="pf-kicker pf-kicker--light">3 strates · 1 système</p>
+                    <h2>Tu es un système</h2>
+                </div>
+                <div class="system">
+                    <div>
+                    <div class="cone" role="group" aria-label="Cône en trois strates : de toi vers l'expansion">
+                        <canvas aria-hidden="true"></canvas>
+                        <button class="pyr-node" type="button" data-item="sommeil" data-layer="1" aria-pressed="false">Sommeil</button>
+                        <button class="pyr-node" type="button" data-item="souffle" data-layer="1" aria-pressed="false">Souffle</button>
+                        <button class="pyr-node" type="button" data-item="emotion" data-layer="1" aria-pressed="false">Émotion</button>
+                        <button class="pyr-node" type="button" data-item="systeme-nerveux" data-layer="1" aria-pressed="false">Système nerveux</button>
+                        <button class="pyr-node" type="button" data-item="resilience" data-layer="2" aria-pressed="false">Résilience</button>
+                        <button class="pyr-node" type="button" data-item="performance" data-layer="2" aria-pressed="false">Performance</button>
+                        <button class="pyr-node" type="button" data-item="serenite" data-layer="2" aria-pressed="false">Sérénité</button>
+                        <button class="pyr-node" type="button" data-item="regulation" data-layer="2" aria-pressed="false">Régulation</button>
+                        <button class="pyr-node" type="button" data-item="securite" data-layer="2" aria-pressed="false">Sécurité</button>
+                        <button class="pyr-node" type="button" data-item="clarte" data-layer="2" aria-pressed="false">Clarté</button>
+                        <button class="pyr-node" type="button" data-item="epanouissement" data-layer="3" aria-pressed="false">Épanouissement</button>
+                        <button class="pyr-node" type="button" data-item="epanouissement" data-layer="3" aria-pressed="false">Expérience humaine</button>
+                        <span class="cone-toi" aria-hidden="true">Toi</span>
+                    </div>
+                    <p class="cone-read" aria-hidden="true">Tout part de toi ·<span class="cone-cue">inspire</span></p>
+                    </div>
+                    <div class="system-detail" aria-live="polite">
+                        <p class="system-hint"><span class="mouse">Survole un pilier pour l'explorer</span><span class="touch">Touche un pilier pour l'explorer</span></p>
+                        <div id="sommeil" class="element-detail">
+                            <p class="element-layer">Strate 1 · Fondations</p>
+                            <h3 class="element-title">Sommeil</h3>
+                            <p class="element-description">Le sommeil est le premier régulateur de ton système nerveux. C'est la nuit que ton cerveau trie, répare et recharge ce que la journée a consommé.</p>
+                            <p class="element-description">Sans sommeil réparateur, aucune technique ne tient dans la durée.</p>
+                        </div>
+                        <div id="souffle" class="element-detail">
+                            <p class="element-layer">Strate 1 · Fondations</p>
+                            <h3 class="element-title">Souffle</h3>
+                            <p class="element-description">Ta respiration est la seule fonction automatique que tu peux piloter consciemment. C'est la porte d'entrée directe vers ton système nerveux.</p>
+                            <p class="element-description">Changer ta façon de respirer, c'est changer l'état de ton corps en quelques minutes.</p>
+                        </div>
+                        <div id="emotion" class="element-detail">
+                            <p class="element-layer">Strate 1 · Fondations</p>
+                            <h3 class="element-title">Émotion</h3>
+                            <p class="element-description">Les émotions sont les messagers de ton corps. Elles ne sont ni bonnes ni mauvaises - elles sont des signaux importants.</p>
+                            <p class="element-description">Le chemin vers la santé passe par l'écoute authentique de tes émotions, pas par leur contrôle ou leur suppression.</p>
+                        </div>
+                        <div id="systeme-nerveux" class="element-detail">
+                            <p class="element-layer">Strate 1 · Fondations</p>
+                            <h3 class="element-title">Système nerveux</h3>
+                            <p class="element-description">Ton système nerveux orchestre tout : énergie, digestion, sommeil, humeur, concentration. Il bascule en permanence entre activation et récupération.</p>
+                            <p class="element-description">Quand il reste bloqué en alerte, tout ce qui est construit au-dessus s'effrite.</p>
+                        </div>
+                        <div id="resilience" class="element-detail">
+                            <p class="element-layer">Strate 2 · Capacités</p>
+                            <h3 class="element-title">Résilience</h3>
+                            <p class="element-description">La résilience n'est pas la capacité à supporter plus. C'est la capacité de ton système à se rétablir rapidement.</p>
+                            <p class="element-description">Un corps qui respire correctement se récupère mieux. Un esprit calme rebondit plus vite.</p>
+                        </div>
+                        <div id="performance" class="element-detail">
+                            <p class="element-layer">Strate 2 · Capacités</p>
+                            <h3 class="element-title">Performance</h3>
+                            <p class="element-description">La vraie performance émerge du repos, pas de l'effort. Quand ton corps est régulé, tes capacités se déploient naturellement.</p>
+                            <p class="element-description">Ralentir pour accélérer. C'est le paradoxe du champion.</p>
+                        </div>
+                        <div id="serenite" class="element-detail">
+                            <p class="element-layer">Strate 2 · Capacités</p>
+                            <h3 class="element-title">Sérénité</h3>
+                            <p class="element-description">La sérénité est l'état fondamental d'absence de turbulence interne. C'est quand ton système nerveux trouve son repos naturel, sans lutte, sans effort forcé.</p>
+                            <p class="element-description">Dans notre approche, la sérénité n'est pas une performance à atteindre, mais un retour à ce qui est déjà présent quand nous cessons de nous agiter.</p>
+                        </div>
+                        <div id="regulation" class="element-detail">
+                            <p class="element-layer">Strate 2 · Capacités</p>
+                            <h3 class="element-title">Régulation</h3>
+                            <p class="element-description">La régulation est l'intelligence innée de ton corps. C'est sa capacité naturelle à s'auto-équilibrer.</p>
+                            <p class="element-description">Ton travail n'est pas de forcer, mais de permettre à ce processus de fonctionner pleinement.</p>
+                        </div>
+                        <div id="securite" class="element-detail">
+                            <p class="element-layer">Strate 2 · Capacités</p>
+                            <h3 class="element-title">Sécurité</h3>
+                            <p class="element-description">La sécurité du corps est le fondement de tout. Ton système nerveux doit se sentir sûr pour se détendre et se régénérer vraiment.</p>
+                            <p class="element-description">Cette sécurité vient de la confiance dans ta respiration, ton enracinement, ta présence.</p>
+                        </div>
+                        <div id="clarte" class="element-detail">
+                            <p class="element-layer">Strate 2 · Capacités</p>
+                            <h3 class="element-title">Clarté</h3>
+                            <p class="element-description">La clarté mentale émerge quand le bruit interne s'apaise. C'est la vision nette de ce qui est, sans le filtre des interprétations.</p>
+                            <p class="element-description">Respirer consciemment crée l'espace pour que la clarté émerge naturellement.</p>
+                        </div>
+                        <div id="epanouissement" class="element-detail">
+                            <p class="element-layer">Strate 3 · Expansion</p>
+                            <h3 class="element-title">Épanouissement &amp; expérience humaine</h3>
+                            <p class="element-description">Quand les fondations tiennent et que le système est régulé, il reste l'essentiel : vivre pleinement. Être présent, créer, aimer, avancer.</p>
+                            <p class="element-description">La performance n'est pas une fin. C'est ce qui te rend disponible pour ta propre vie.</p>
+                        </div>
+                        <div class="detail-nav">
+                            <button type="button" data-step="-1" aria-label="Pilier précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+                            <button type="button" data-step="1" aria-label="Pilier suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
                         </div>
                     </div>
                 </div>
@@ -1098,11 +1132,11 @@
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
-                <!-- Avis Google : remplacer PLACE_ID par l'identifiant de la fiche -->
+                <!-- Avis Google -->
                 <div class="testi-google">
                     <span class="testi-google__label"><span class="testi-google__stars" aria-hidden="true">★★★★★</span>Avis vérifiés sur Google</span>
-                    <a class="pf-link" href="https://www.google.com/maps/place/?q=place_id:PLACE_ID" target="_blank" rel="noopener">Lire les avis Google →</a>
-                    <a class="pf-link" href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener">Laisser un avis →</a>
+                    <a class="pf-link" href="https://www.google.com/maps/place/?q=place_id:ChIJfUNdqeBz5kcR3R6mo4Qizu4" target="_blank" rel="noopener">Lire les avis Google →</a>
+                    <a class="pf-link" href="https://search.google.com/local/writereview?placeid=ChIJfUNdqeBz5kcR3R6mo4Qizu4" target="_blank" rel="noopener">Laisser un avis →</a>
                 </div>
             </div>
         </section>
@@ -1125,7 +1159,7 @@
                     </details>
                     <details>
                         <summary>En quoi consiste une session 1:1 ?</summary>
-                        <p>Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action de breathwork adapté à vos objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable. À partir de tests et d'un bilan, le programme est ajusté pour qu'il corresponde parfaitement au besoin.</p>
+                        <p>Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action de breathwork adapté à tes objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable. À partir de tests et d'un bilan, le programme est ajusté pour qu'il corresponde parfaitement au besoin.</p>
                     </details>
                     <details>
                         <summary>Quelle est la différence avec un coaching classique ?</summary>
@@ -1141,7 +1175,7 @@
                 <div class="section-head center">
                     <p class="pf-kicker">Candidature</p>
                     <h2 id="pf-contact-title">Prêt à vivre la prospérité ?</h2>
-                    <p>Soumettez votre candidature pour un premier appel. Nous échangerons sur vos objectifs et vérifierons que nous sommes les bons partenaires pour vous.</p>
+                    <p>Soumets ta candidature pour un premier appel. Nous échangerons sur tes objectifs et vérifierons que nous sommes les bons partenaires.</p>
                 </div>
                 <form id="pfContactForm" class="pf-form" action="https://formsubmit.co/etienneyong@performancefondamentale.com" method="POST" aria-labelledby="pf-contact-title">
                     <input type="hidden" name="_subject" value="Nouvelle candidature — Performance Fondamentale">
@@ -1150,48 +1184,27 @@
                     <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
                     <input type="hidden" name="Provenance (mesurée)" id="pf-provenance" value="">
 
-                    <div class="form-row form-row--keep">
+                    <div class="form-row">
                         <div class="form-field"><label for="pf-prenom">Prénom</label><input type="text" id="pf-prenom" name="Prénom" required autocomplete="given-name"></div>
-                        <div class="form-field"><label for="pf-nom">Nom</label><input type="text" id="pf-nom" name="Nom" required autocomplete="family-name"></div>
+                        <div class="form-field"><label for="pf-email">Email</label><input type="email" id="pf-email" name="Email" required autocomplete="email" inputmode="email" placeholder="toi@exemple.com"></div>
                     </div>
                     <div class="form-row">
-                        <div class="form-field"><label for="pf-email">Email</label><input type="email" id="pf-email" name="Email" required autocomplete="email" inputmode="email" placeholder="vous@exemple.com"></div>
                         <div class="form-field"><label for="pf-phone">Téléphone <span class="opt">(facultatif)</span></label><input type="tel" id="pf-phone" name="Téléphone" autocomplete="tel" inputmode="tel" placeholder="06 ..."></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-field"><label for="pf-challenge">Votre challenge principal</label><input type="text" id="pf-challenge" name="Challenge principal" placeholder="Sommeil, stress, énergie, focus..."></div>
-                        <div class="form-field"><label for="pf-source">Comment m'avez-vous connu ?</label><input type="text" id="pf-source" name="Source" placeholder="Instagram, LinkedIn, recommandation..."></div>
-                    </div>
-                    <div class="form-field">
-                        <label for="pf-objectif">Quel est votre objectif ?</label>
-                        <textarea id="pf-objectif" name="Objectif" rows="3" required placeholder="Ce que vous aimeriez retrouver ou atteindre"></textarea>
-                    </div>
-                    <div class="form-row form-row--keep">
                         <div class="form-field">
-                            <label for="pf-motivation">Motivation <span class="opt">(1-10)</span></label>
-                            <select id="pf-motivation" name="Motivation (1-10)" required>
-                                <option value="" disabled selected>Score</option>
-                                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-                            </select>
-                        </div>
-                        <div class="form-field">
-                            <label for="pf-investissement">Prêt(e) à vous investir <span class="opt">(1-10)</span></label>
+                            <label for="pf-investissement">Prêt(e) à t'investir <span class="opt">(1-10)</span></label>
                             <select id="pf-investissement" name="Investissement (1-10)" required>
                                 <option value="" disabled selected>Score</option>
                                 <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
                             </select>
                         </div>
                     </div>
-                    <fieldset class="form-field">
-                        <legend>Comment puis-je vous contacter ?</legend>
-                        <div class="pill-group">
-                            <label><input type="radio" name="Moyen de contact préféré" value="Email" required><span>Email</span></label>
-                            <label><input type="radio" name="Moyen de contact préféré" value="Téléphone"><span>Téléphone</span></label>
-                        </div>
-                    </fieldset>
+                    <div class="form-field">
+                        <label for="pf-objectif">Quel est ton objectif ?</label>
+                        <textarea id="pf-objectif" name="Objectif" rows="3" required placeholder="Ce que tu aimerais retrouver ou atteindre"></textarea>
+                    </div>
                     <div class="form-field">
                         <label for="pf-commentaires">Commentaires <span class="opt">(facultatif)</span></label>
-                        <textarea id="pf-commentaires" name="Commentaires" rows="3" placeholder="Tout ce qui pourrait m'aider à mieux vous comprendre"></textarea>
+                        <textarea id="pf-commentaires" name="Commentaires" rows="3" placeholder="Tout ce qui pourrait m'aider à mieux te comprendre"></textarea>
                     </div>
                     <div class="form-submit">
                         <button type="submit" class="pf-cta pf-form-submit" data-sonde="cta">Envoyer ma candidature</button>
@@ -1217,9 +1230,9 @@
 
     <nav class="pf-dotnav" aria-label="Navigation de la page">
         <button class="pf-dotnav__item" type="button" data-target="hero"><span class="pf-dotnav__label">Accueil</span><span class="pf-dotnav__dot"></span></button>
-        <button class="pf-dotnav__item" type="button" data-target="schema"><span class="pf-dotnav__label">Système</span><span class="pf-dotnav__dot"></span></button>
-        <button class="pf-dotnav__item" type="button" data-target="pain"><span class="pf-dotnav__label">Votre histoire</span><span class="pf-dotnav__dot"></span></button>
+        <button class="pf-dotnav__item" type="button" data-target="pain"><span class="pf-dotnav__label">Ton histoire</span><span class="pf-dotnav__dot"></span></button>
         <button class="pf-dotnav__item" type="button" data-target="pf-phases"><span class="pf-dotnav__label">3 phases</span><span class="pf-dotnav__dot"></span></button>
+        <button class="pf-dotnav__item" type="button" data-target="schema"><span class="pf-dotnav__label">Système</span><span class="pf-dotnav__dot"></span></button>
         <button class="pf-dotnav__item" type="button" data-target="tarifs"><span class="pf-dotnav__label">Tarifs</span><span class="pf-dotnav__dot"></span></button>
         <button class="pf-dotnav__item" type="button" data-target="qui-suis-je"><span class="pf-dotnav__label">Qui suis-je</span><span class="pf-dotnav__dot"></span></button>
         <button class="pf-dotnav__item" type="button" data-target="testimonial"><span class="pf-dotnav__label">Témoignages</span><span class="pf-dotnav__dot"></span></button>
@@ -1232,6 +1245,16 @@
         var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         function $(s, r) { return (r || document).querySelector(s); }
         function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+        // Soupir physiologique (cycle de 10,5 s) : grande inspiration 2,5 s, petite inspiration 1 s,
+        // pause 1 s, long soupir 6 s. b = remplissage (0 → 1), ph = phase affichée.
+        var SIGH = 10500;
+        function sigh(t) {
+            var m = t % SIGH, io = function (x) { return .5 - .5 * Math.cos(Math.PI * x); };
+            if (m < 2500) return { b: .78 * io(m / 2500), ph: 0, p: m / 2500 };
+            if (m < 3500) { var x = (m - 2500) / 1000; return { b: .78 + .22 * (1 - (1 - x) * (1 - x)), ph: 1, p: x }; }
+            if (m < 4500) return { b: 1, ph: 2, p: (m - 3500) / 1000 };
+            var y = (m - 4500) / 6000; return { b: Math.pow(1 - y, 2.2), ph: 3, p: y };   // le soupir relâche vite puis s'étire
+        }
         function headerH() { var h = $('.site-header .header-inner'); return h ? h.offsetHeight : 0; }
         function scrollToId(id) {
             var el = document.getElementById(id); if (!el) return;
@@ -1248,27 +1271,173 @@
         // ---- Scroll indicator ----
         $$('[data-scroll]').forEach(function (b) { b.addEventListener('click', function () { scrollToId(b.getAttribute('data-scroll')); }); });
 
-        // ---- Schéma 9 piliers ----
-        var nodes = $$('.system-node'), lines = $$('.system-lines line'), details = $$('.element-detail');
-        var order = nodes.map(function (n) { return n.getAttribute('data-item'); });
-        var current = order[0];
-        function selectPillar(key) {
-            current = key;
-            nodes.forEach(function (n) { var on = n.getAttribute('data-item') === key; n.classList.toggle('is-active', on); n.setAttribute('aria-pressed', on); });
-            lines.forEach(function (l) { l.classList.toggle('is-active', l.getAttribute('data-for') === key); });
-            details.forEach(function (d) { d.classList.toggle('active', d.id === key); });
-        }
-        nodes.forEach(function (n) {
-            n.addEventListener('click', function () { selectPillar(n.getAttribute('data-item')); });
-            if (canHover) n.addEventListener('mouseenter', function () { selectPillar(n.getAttribute('data-item')); });
-        });
-        $$('.detail-nav button').forEach(function (b) {
-            b.addEventListener('click', function () {
-                var i = (order.indexOf(current) + parseInt(b.getAttribute('data-step'), 10) + order.length) % order.length;
-                selectPillar(order[i]);
+        // ---- Cône de particules : strates + respiration ----
+        (function () {
+            var wrap = $('#schema .cone'); if (!wrap) return;
+            var cv = $('canvas', wrap), ctx = cv.getContext('2d');
+            var words = $$('.pyr-node', wrap), details = $$('.element-detail'), toi = $('.cone-toi', wrap), cue = $('.cone-cue');
+            var LH = { 1: .42, 2: .68, 3: .94 };            // hauteur de chaque strate sur le cône (0 = toi, 1 = sommet)
+            var order = [], seen = {};
+            [1, 2, 3].forEach(function (l) { words.forEach(function (w) { var k = w.getAttribute('data-item'); if (+w.getAttribute('data-layer') === l && !seen[k]) { seen[k] = 1; order.push(k); } }); });
+            var counts = {}, idx = [];
+            words.forEach(function (w) { var l = w.getAttribute('data-layer'); idx.push(counts[l] = (counts[l] || 0)); counts[l]++; });
+            var current = order[0], activeLayer = 1, hoverPause = false;
+
+            function selectPillar(key) {
+                current = key;
+                words.forEach(function (w) { var on = w.getAttribute('data-item') === key; w.classList.toggle('is-active', on); w.setAttribute('aria-pressed', on); if (on) activeLayer = +w.getAttribute('data-layer'); });
+                details.forEach(function (d) { d.classList.toggle('active', d.id === key); });
+                if (reduce) draw(lastT);
+            }
+            words.forEach(function (w) {
+                w.addEventListener('click', function () { selectPillar(w.getAttribute('data-item')); });
+                w.addEventListener('focus', function () { hoverPause = true; });
+                w.addEventListener('blur', function () { hoverPause = false; });
+                if (canHover) {
+                    w.addEventListener('mouseenter', function () { hoverPause = true; selectPillar(w.getAttribute('data-item')); });
+                    w.addEventListener('mouseleave', function () { hoverPause = false; });
+                }
             });
-        });
-        selectPillar(current);
+            $$('.detail-nav button').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var i = (order.indexOf(current) + parseInt(b.getAttribute('data-step'), 10) + order.length) % order.length;
+                    selectPillar(order[i]);
+                });
+            });
+
+            var W, H, cx, yTop, yApex, R, P = [], sizes = [];
+            function build() {
+                var n = W < 500 ? 2800 : 5200; P = [];
+                for (var i = 0; i < n; i++) {
+                    var h = Math.random() < .1 ? .97 + Math.random() * .03 : Math.sqrt(Math.random());   // bord du cône + plus de points là où il est large
+                    var ribbon = Math.random() < .62;               // 3 rubans en spirale + une enveloppe diffuse
+                    var th = ribbon ? (Math.floor(Math.random() * 3) * 2.094 + h * 5.2 + (Math.random() - .5) * .5) : Math.random() * 6.2832;
+                    P.push([h, th, 1 + (Math.random() - .5) * .07, Math.random() < .7 ? 1 : 1.5]);
+                }
+            }
+            function resize() {
+                var dpr = Math.min(2, window.devicePixelRatio || 1);
+                W = wrap.clientWidth; H = Math.round(Math.min(W * 1.05, 600));
+                wrap.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                cx = W / 2; yTop = H * .09; yApex = H * .9; R = W < 500 ? W * .3 : Math.min(W * .34, 220);
+                sizes = words.map(function (w) { return [w.offsetWidth, w.offsetHeight]; });
+                build();
+            }
+            // souffle : 0 → 1 sur 4 s (inspire), tenue 1 s, 1 → 0 sur 5 s (expire)
+            function breath(t) { return sigh(t).b; }
+            function rad(h, b) { return R * Math.pow(h, .85) * (.86 + .2 * b); }
+            function yy(h, b) { return yApex - h * (yApex - yTop + 10 * b); }
+            var TILT = .27, rot = 0, lastT = 0, cueIn = null;
+
+            function draw(t) {
+                var b = reduce ? .6 : breath(t);
+                ctx.clearRect(0, 0, W, H);
+                // particules
+                for (var i = 0; i < P.length; i++) {
+                    var q = P[i], r = rad(q[0], b) * q[2], a = q[1] + rot, z = Math.sin(a);
+                    var x = cx + r * Math.cos(a), y = yy(q[0], b) + r * z * TILT;
+                    var front = (z + 1) / 2, al = (.1 + .55 * front) * (.5 + .5 * q[0]);
+                    var v = q[0] < .35 ? 1 - q[0] / .35 : 0;  // teinte violette vers la pointe
+                    ctx.globalAlpha = al;
+                    ctx.fillStyle = v > 0 ? 'rgb(' + Math.round(250 - 90 * v) + ',' + Math.round(249 - 139 * v) + ',255)' : '#faf9f5';
+                    ctx.fillRect(x, y, q[3], q[3]);
+                }
+                // strate active : anneau violet
+                var ha = LH[activeLayer], ra = rad(ha, b) + W * .05;
+                ctx.globalAlpha = .55; ctx.strokeStyle = '#8a4dff'; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.ellipse(cx, yy(ha, b), ra, ra * TILT, 0, 0, 6.2832); ctx.stroke();
+                // toi : halo qui respire
+                var g = ctx.createRadialGradient(cx, yApex, 0, cx, yApex, 26 + 16 * b);
+                g.addColorStop(0, 'rgba(99,0,255,1)'); g.addColorStop(.45, 'rgba(99,0,255,.55)'); g.addColorStop(1, 'rgba(99,0,255,0)');
+                ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, yApex, 26 + 16 * b, 0, 6.2832); ctx.fill();
+                toi.style.transform = 'translate(' + (cx - toi.offsetWidth / 2) + 'px,' + (yApex - toi.offsetHeight / 2) + 'px)';
+                // mots en orbite autour de leur strate
+                words.forEach(function (w, i) {
+                    var l = +w.getAttribute('data-layer'), h = LH[l], n = counts[l];
+                    var a = reduce ? (1.5708 + (idx[i] - (n - 1) / 2) * (n > 1 ? 2.2 / (n - 1) : 0)) : rot * .55 + idx[i] * 6.2832 / n + l * .9;
+                    var z = Math.sin(a), rw = Math.min(rad(h, b) + W * .08, W / 2 - 24);
+                    var sw = sizes[i][0], sh = sizes[i][1];
+                    var x = Math.max(4, Math.min(W - sw - 4, cx + rw * Math.cos(a) - sw / 2));
+                    var y = yy(h, b) + rw * z * TILT - sh / 2;
+                    var f = (z + 1) / 2, on = w.classList.contains('is-active');
+                    w.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (.82 + .22 * f).toFixed(3) + ')';
+                    w.style.opacity = on ? 1 : (.28 + .72 * f).toFixed(2);
+                    w.style.zIndex = on ? 4 : (z > 0 ? 3 : 1);
+                });
+                if (cue && !reduce) { var ph = sigh(t).ph; if (ph !== cueIn) { cueIn = ph; cue.textContent = ['inspire', 'encore', 'retiens', 'soupire'][ph]; } }
+            }
+            var visible = true, prev = 0;
+            function loop(t) {
+                var dt = prev ? Math.min(64, t - prev) : 16; prev = t; lastT = t;
+                if (visible) {
+                    if (!hoverPause) rot += dt * (.00016 + .00022 * breath(t));   // tourne un peu plus vite à l'inspire
+                    draw(t);
+                }
+                requestAnimationFrame(loop);
+            }
+            resize(); selectPillar(current);
+            if ('ResizeObserver' in window) new ResizeObserver(function () { if (wrap.clientWidth !== W) { resize(); if (reduce) draw(0); } }).observe(wrap);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizes = words.map(function (w) { return [w.offsetWidth, w.offsetHeight]; }); });
+            if (reduce) { if (cue) cue.textContent = 'respire'; draw(0); }
+            else {
+                if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(wrap);
+                requestAnimationFrame(loop);
+            }
+        })();
+
+        // ---- Cône d'ambiance (bande « Respire ») : même souffle, sans mots ----
+        (function () {
+            var wrap = $('.cone--ambient'); if (!wrap) return;
+            var cv = $('canvas', wrap), ctx = cv.getContext('2d'), toi = $('.cone-toi', wrap);
+            var word = $('.respire-cue__word'), bar = $('.respire-cue__bar span');
+            var W, H, cx, yTop, yApex, R, P = [], rot = 0, prev = 0, visible = true, phase = '';
+            function breath(t) { return sigh(t).b; }
+            function resize() {
+                var dpr = Math.min(2, window.devicePixelRatio || 1);
+                W = wrap.clientWidth; H = Math.round(W * 1.1);
+                wrap.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                cx = W / 2; yTop = H * .08; yApex = H * .88; R = W * .4;
+                P = [];
+                for (var i = 0, n = W < 340 ? 2200 : 3200; i < n; i++) {
+                    var h = Math.random() < .1 ? .97 + Math.random() * .03 : Math.sqrt(Math.random());
+                    var th = Math.random() < .62 ? (Math.floor(Math.random() * 3) * 2.094 + h * 5.2 + (Math.random() - .5) * .5) : Math.random() * 6.2832;
+                    P.push([h, th, 1 + (Math.random() - .5) * .07, Math.random() < .7 ? 1 : 1.5]);
+                }
+            }
+            function draw(t) {
+                var b = reduce ? .6 : breath(t), TILT = .27;
+                ctx.clearRect(0, 0, W, H);
+                for (var i = 0; i < P.length; i++) {
+                    var q = P[i], r = R * Math.pow(q[0], .85) * (.84 + .24 * b) * q[2], a = q[1] + rot, z = Math.sin(a);
+                    var x = cx + r * Math.cos(a), y = yApex - q[0] * (yApex - yTop + 12 * b) + r * z * TILT;
+                    var v = q[0] < .35 ? 1 - q[0] / .35 : 0;
+                    ctx.globalAlpha = (.1 + .55 * (z + 1) / 2) * (.5 + .5 * q[0]);
+                    ctx.fillStyle = v > 0 ? 'rgb(' + Math.round(250 - 90 * v) + ',' + Math.round(249 - 139 * v) + ',255)' : '#faf9f5';
+                    ctx.fillRect(x, y, q[3], q[3]);
+                }
+                var gr = 24 + 18 * b, g = ctx.createRadialGradient(cx, yApex, 0, cx, yApex, gr);
+                g.addColorStop(0, 'rgba(99,0,255,1)'); g.addColorStop(.45, 'rgba(99,0,255,.55)'); g.addColorStop(1, 'rgba(99,0,255,0)');
+                ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, yApex, gr, 0, 6.2832); ctx.fill();
+                toi.style.transform = 'translate(' + (cx - toi.offsetWidth / 2) + 'px,' + (yApex - toi.offsetHeight / 2) + 'px)';
+                if (!reduce && word) {
+                    var st = sigh(t), ph = ['Inspire', 'Encore un peu', 'Retiens', 'Soupire'][st.ph];
+                    if (ph !== phase) { phase = ph; word.textContent = ph; }
+                    bar.style.transform = 'scaleX(' + st.b.toFixed(3) + ')';   // le trait suit le remplissage des poumons
+                }
+            }
+            function loop(t) {
+                var dt = prev ? Math.min(64, t - prev) : 16; prev = t;
+                if (visible) { rot += dt * (.00016 + .00022 * breath(t)); draw(t); }
+                requestAnimationFrame(loop);
+            }
+            resize();
+            if ('ResizeObserver' in window) new ResizeObserver(function () { if (wrap.clientWidth !== W) { resize(); if (reduce) draw(0); } }).observe(wrap);
+            if (reduce) { if (word) word.textContent = 'Respire'; draw(0); }
+            else {
+                if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(wrap);
+                requestAnimationFrame(loop);
+            }
+        })();
 
         // ---- 3 phases (orbite) ----
         (function () {
@@ -1277,7 +1446,7 @@
             var pnodes = $$('.pf-phases__node', root), tabs = $$('.pf-phases__tabs button', root);
             var nameEl = $('.pf-phases__phase-name', root), textEl = $('.pf-phases__phase-text', root), stepEl = $('.pf-phases__step', root);
             var data = {
-                restaurer:  { n: 1, name: 'Restaurer',  text: 'Rétablir la connexion entre votre corps et votre esprit. Que votre système nerveux se sente à nouveau en sécurité.' },
+                restaurer:  { n: 1, name: 'Restaurer',  text: 'Rétablir la connexion entre ton corps et ton esprit. Que ton système nerveux se sente à nouveau en sécurité.' },
                 reguler:    { n: 2, name: 'Réguler',    text: 'Réguler un système mobilisant les énergies au bon endroit, adaptable aux différentes situations.' },
                 construire: { n: 3, name: 'Construire', text: 'Construire un mental et un corps résilients au stress et à la pression.' }
             };
@@ -1367,8 +1536,8 @@
                 // qui lui écrit un mail, et FormSubmit, en secours. Le premier qui répond « reçu » suffit ;
                 // l'erreur ne s'affiche que si les deux ont échoué (FormSubmit en panne le 30/10/2026).
                 var fini = false, echecs = 0;
-                function reussi() { if (fini) return; fini = true; form.reset(); status.textContent = 'Merci, votre candidature a bien été envoyée. Réponse sous 48 h.'; window.location.href = '/merci'; }
-                function rate() { if (fini || ++echecs < 2) return; status.className = 'form-status error'; status.textContent = 'Une erreur est survenue. Écrivez-moi directement à etienneyong@performancefondamentale.com.'; btn.disabled = false; }
+                function reussi() { if (fini) return; fini = true; form.reset(); status.textContent = 'Merci, ta candidature a bien été envoyée. Réponse sous 48 h.'; window.location.href = '/merci'; }
+                function rate() { if (fini || ++echecs < 2) return; status.className = 'form-status error'; status.textContent = 'Une erreur est survenue. Écris-moi directement à etienneyong@performancefondamentale.com.'; btn.disabled = false; }
                 try {
                     var CHAMPS = { 'Prénom': 'prenom', 'Nom': 'nom', 'Email': 'email', 'Téléphone': 'telephone' };
                     var copie = { reponses: [], v: {} };
