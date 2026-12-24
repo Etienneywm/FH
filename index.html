@@ -90,7 +90,7 @@
               "name": "Qu'est-ce que la régulation du système nerveux ?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "La régulation du système nerveux est la capacité à basculer fluidement entre activation et récupération. Un système nerveux régulé permet une clarté mentale optimale, une meilleure récupération et une performance durable sans épuisement malgrè le stress environnant qui grandit."
+                "text": "La régulation du système nerveux est la capacité à basculer fluidement entre activation et récupération. Un système nerveux régulé permet une clarté mentale optimale, une meilleure récupération et une performance durable sans épuisement, malgré un stress ambiant qui grandit."
               }
             },
             {
@@ -98,7 +98,7 @@
               "name": "À qui s'adresse Performance Fondamentale ?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Performance Fondamentale s'adresse à ceux qui veulent faire du stress une force, qui ressentent une baisse de lucidité, un sommeil qui ne répare plus, ou une sensation de forcer là où avant tout coulait. L'approche est basée sur la reconnexion corps-esprit par la respiration comme porte d'entrée vers le système nerveux."
+                "text": "Performance Fondamentale s'adresse à ceux qui veulent faire du stress une force, qui ressentent une baisse de lucidité, un sommeil qui ne répare plus, ou une sensation de forcer là où avant tout coulait. L'approche est fondée sur la reconnexion corps-esprit, avec la respiration comme porte d'entrée vers le système nerveux."
               }
             },
             {
@@ -106,7 +106,7 @@
               "name": "En quoi consiste une session 1:1 ?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action adapté à tes objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable. Nous mesurons tout grâce à des tests et des questionnaires, permettant alors une adaptation pertinente et spécifique en fonction du besoin."
+                "text": "Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action adapté à tes objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable. À chaque séance, des tests et des questionnaires mesurent ce qui évolue, pour adapter le plan précisément à ton besoin."
               }
             },
             {
@@ -114,7 +114,7 @@
               "name": "Quelle est la différence avec un coaching classique ?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Performance Fondamentale fait le pontre entre science et expérience humaine sans jamais délaisser un versant. Un parfait équilibre au service du tien. On ne traite pas le mental et le corps séparément. L'approche agit directement sur le système nerveux, le lien entre corps et esprit."
+                "text": "Performance Fondamentale fait le pont entre science et expérience humaine, sans jamais délaisser l'un des deux versants. Un équilibre au service du tien. On ne traite pas le mental et le corps séparément : l'approche agit directement sur le système nerveux, le lien entre corps et esprit."
               }
             }
           ]
@@ -376,7 +376,7 @@
         .pain-intro { max-width: 640px; margin-bottom: var(--stack-lg); }
         .pf-challenges-card { border: 1.5px solid var(--pf-ink); border-radius: var(--radius); padding: clamp(22px, 4vw, 48px); }
         .pf-challenges-kicker { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--pf-ink); margin-bottom: var(--stack-md); }
-        .pf-challenges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 36px); }
+        .pf-challenges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); }
         .pf-challenge-icon {
             width: 60px; height: 60px; border: 1.5px solid var(--pf-violet); border-radius: 50%;
             display: flex; align-items: center; justify-content: center; color: var(--pf-violet); margin-bottom: 16px; flex-shrink: 0;
@@ -482,6 +482,12 @@
             .pf-phases__panel { text-align: center; flex-basis: auto; width: 100%; }
             .pf-phases__tick { margin-inline: auto; }
         }
+
+        .pf-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); max-width: 1000px; margin: var(--stack-lg) auto 0; padding-top: var(--stack-lg); border-top: 1px solid rgba(250,249,245,.15); }
+        .pf-steps__num { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--pf-violet-soft); margin-bottom: 10px; }
+        .pf-steps h3 { font-size: clamp(20px, 2vw, 24px); font-weight: 300; color: var(--pf-cream); margin-bottom: 10px; }
+        .pf-steps p { color: var(--pf-on-ink); }
+        @media (max-width: 767px) { .pf-steps { grid-template-columns: 1fr; text-align: center; } }
 
         /* ---------- Offre ---------- */
         .pf-phases + #tarifs { padding-top: clamp(8px, 2vw, 24px); }
@@ -816,35 +822,45 @@
         <section id="pain" class="section section--cream2">
             <div class="container">
                 <h2 class="pf-pain-title">Pris dans le cycle du stress et de l'épuisement&nbsp;?</h2>
-                <p class="lead pain-intro">Tu tournes à plein régime depuis des années — et ça a toujours marché. Tu fais tout pour rester en bonne santé : sport, yoga, méditation, alimentation. Pourtant, la performance s'éloigne.</p>
+                <p class="lead pain-intro">Tu tournes à plein régime depuis des années, et ça a toujours marché. Tu fais tout pour rester en bonne santé : sport, yoga, méditation, alimentation. Pourtant, tu sens que ça ne suffit plus. Pire, les choses se dégradent.</p>
                 <div class="pf-challenges-card">
                     <p class="pf-challenges-kicker">Tu reconnais peut-être ces signaux :</p>
                     <div class="pf-challenges-grid">
                         <div class="pf-challenge">
                             <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="18" height="8" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="11" width="4" height="2" fill="currentColor" stroke="none"/></svg></div>
                             <h3>Énergie qui s'effrite</h3>
-                            <p>Une fatigue constante qui t'empêche de performer à ton niveau — et d'être présent pour tes proches.</p>
+                            <p>Une fatigue constante qui t'empêche d'être performant et présent pour tes proches. Les projets n'avancent plus, le plaisir du quotidien s'éloigne.</p>
                         </div>
                         <div class="pf-challenge">
                             <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></div>
                             <h3>Lucidité en baisse</h3>
-                            <p>Cette sensation de forcer là où avant tout coulait. Le brouillard mental s'installe, les décisions pèsent.</p>
+                            <p>Cette sensation de forcer là où avant tout coulait. Le brouillard mental s'installe, les décisions pèsent. La clarté disparaît.</p>
                         </div>
                         <div class="pf-challenge">
                             <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 7 12 10 5 14 19 17 12 22 12"/></svg></div>
                             <h3>Alerte permanente</h3>
-                            <p>Tu « gères », mais derrière c'est le chaos. Le sommeil ne répare plus, le stress s'accumule, l'épuisement n'est pas loin.</p>
+                            <p>Tu « gères », mais derrière c'est le chaos. Le stress s'accumule, l'épuisement n'est pas loin.</p>
                         </div>
                         <div class="pf-challenge">
-                            <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5a4 4 0 0 0 0 8h4"/><path d="M15 7h4a4 4 0 0 1 0 8h-4"/><line x1="12" y1="9" x2="12" y2="10"/><line x1="12" y1="13" x2="12" y2="14"/></svg></div>
-                            <h3>Corps et esprit séparés</h3>
-                            <p>Tu optimises le corps d'un côté, le mental de l'autre. Deux systèmes en parallèle — jamais ensemble.</p>
+                            <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6"/><path d="M16 17l4 4M20 17l-4 4"/></svg></div>
+                            <h3>Tu ne te reconnais plus</h3>
+                            <p>Plus réactif, plus émotif ou plus fermé qu'avant. Comme si tu t'éloignais de toi.</p>
+                        </div>
+                        <div class="pf-challenge">
+                            <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
+                            <h3>Sommeil qui se dégrade</h3>
+                            <p>Insomnies, réveils multiples, et la sensation d'avoir oublié ce qu'est le repos.</p>
+                        </div>
+                        <div class="pf-challenge">
+                            <div class="pf-challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17h6"/></svg></div>
+                            <h3>Souffle court</h3>
+                            <p>Tu vis en apnée ou à bout de souffle, comme si ta respiration n'arrivait plus à te porter au quotidien.</p>
                         </div>
                     </div>
                 </div>
                 <div class="pain-punch">
-                    <p class="big">Le problème, ce n'est pas ce que tu entreprends. <strong>C'est ton système nerveux.</strong></p>
-                    <p>Il est en surcharge, bloqué en mode alerte permanent. Et tant qu'il le reste, aucune technique de productivité, aucune nuit de sommeil, aucune semaine de repos ne changera vraiment la donne.</p>
+                    <p class="big">Tu n'as pas un problème de motivation. <strong>Tu as un problème de système.</strong></p>
+                    <p>Ton système nerveux est en surcharge, bloqué en mode alerte permanent, sans possibilité de récupération. Et tant qu'il le reste, rien ne tiendra durablement.</p>
                 </div>
             </div>
         </section>
@@ -855,9 +871,9 @@
                 <div class="pf-disso-layout">
                     <div class="pf-disso-text">
                         <p class="open">Tu as tout essayé — <strong>et tu as bien fait.</strong></p>
-                        <p>Coaching mental, développement personnel, cohérence cardiaque, yoga, retraites, cardio intense… Ça aide, ça marche — temporairement. Car au fond, tu le sais : tu traites le mental d'un côté, le corps de l'autre.</p>
+                        <p>Coaching mental, développement personnel, cohérence cardiaque, yoga, retraites, cardio intense… Ça aide, ça marche… mais temporairement. Car au fond, tu le sais : tu traites le mental d'un côté, le corps de l'autre, sans jamais vraiment comprendre le lien entre les deux.</p>
                         <p class="key">C'est de la dissociation corps-esprit.</p>
-                        <p>Ce qui te manque, ce n'est pas un meilleur coach ou le programme ultime. <strong>C'est le pont entre les deux</strong> : un système nerveux qui transforme l'effort mental en signal physique clair, et la récupération physique en clarté mentale réelle.</p>
+                        <p>Ce qui te manque, ce n'est pas un meilleur coach ou le programme ultime. <strong>C'est le pont entre les deux</strong> : un système nerveux qui transforme l'effort mental en signal physique clair, et la récupération physique en clarté mentale réelle. Un système à double sens, qui s'influence en permanence.</p>
                         <p class="key">C'est exactement ce que Performance Fondamentale (re)construit.</p>
                     </div>
                     <div class="pf-bridge" role="img" aria-label="Le système nerveux est le pont entre le corps et l'esprit">
@@ -871,21 +887,10 @@
             </div>
         </section>
 
-        <!-- Problème de système -->
-        <section class="section section--cream2">
-            <div class="container">
-                <div class="system-claim">
-                    <h2>Tu n'as pas un problème de motivation. <span>Tu as un problème de système.</span></h2>
-                    <p>Ton corps est un système. Comme une entreprise, comme une équipe — des fondations, des processus de régulation, une capacité à encaisser les chocs. Si ton système nerveux tourne en surrégime, tu construis sur du sable.</p>
-                    <p class="key">La performance durable n'est pas un objectif à atteindre. C'est le résultat naturel d'un système qui fonctionne.</p>
-                </div>
-                <div class="cta-row"><a href="#contact" class="pf-cta">Candidater</a></div>
-            </div>
-        </section>
-
         <!-- 3 phases -->
         <section class="section pf-phases" id="pf-phases">
             <div class="container">
+                <p class="pf-kicker pf-kicker--light center">Concrètement</p>
                 <h2 class="pf-phases__title">Performance Fondamentale agit en 3 phases</h2>
                 <div class="pf-phases__layout">
                     <div class="pf-phases__stage" aria-label="Les trois phases : sélectionne une phase pour voir sa description">
@@ -906,6 +911,12 @@
                         </div>
                     </div>
                 </div>
+                <ol class="pf-steps">
+                    <li><span class="pf-steps__num">Étape 1</span><h3>Le bilan</h3><p>On fait le point sur ton sommeil, ta respiration et tout ton système, avec des tests et des questionnaires, pour ne rien laisser au hasard.</p></li>
+                    <li><span class="pf-steps__num">Étape 2</span><h3>Le plan</h3><p>Des exercices choisis et adaptés à ta situation, en accord avec ton objectif.</p></li>
+                    <li><span class="pf-steps__num">Étape 3</span><h3>Le suivi</h3><p>À chaque séance, une mesure de ce qui évolue, et le plan s'ajuste. Tu vois et ressens ce qui change.</p></li>
+                </ol>
+                <div class="cta-row"><a href="#contact" class="pf-cta">Candidater</a></div>
             </div>
         </section>
 
@@ -914,7 +925,7 @@
             <div class="container">
                 <div class="section-head center">
                     <p class="pf-kicker pf-kicker--light">3 strates · 1 système</p>
-                    <h2>Tu es un système</h2>
+                    <h2>Tu l'auras compris : ce système, c'est toi.</h2>
                 </div>
                 <div class="system">
                     <div>
@@ -1152,19 +1163,19 @@
                 <div class="faq-grid">
                     <details>
                         <summary>Qu'est-ce que la régulation du système nerveux ?</summary>
-                        <p>La régulation du système nerveux est la capacité à basculer fluidement entre activation et récupération. Un système nerveux régulé permet une clarté mentale optimale, une meilleure récupération et une performance durable sans épuisement.</p>
+                        <p>La régulation du système nerveux est la capacité à basculer fluidement entre activation et récupération. Un système nerveux régulé permet une clarté mentale optimale, une meilleure récupération et une performance durable sans épuisement, malgré un stress ambiant qui grandit.</p>
                     </details>
                     <details>
                         <summary>À qui s'adresse Performance Fondamentale ?</summary>
-                        <p>Performance Fondamentale s'adresse à ceux qui ressentent une baisse de lucidité, un sommeil qui ne répare plus, ou une sensation de forcer là où avant tout coulait. L'approche est basée sur la reconnexion corps-esprit par la respiration.</p>
+                        <p>Performance Fondamentale s'adresse à ceux qui veulent faire du stress une force, qui ressentent une baisse de lucidité, un sommeil qui ne répare plus, ou une sensation de forcer là où avant tout coulait. L'approche est fondée sur la reconnexion corps-esprit, avec la respiration comme porte d'entrée vers le système nerveux.</p>
                     </details>
                     <details>
                         <summary>En quoi consiste une session 1:1 ?</summary>
-                        <p>Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action de breathwork adapté à tes objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable. À partir de tests et d'un bilan, le programme est ajusté pour qu'il corresponde parfaitement au besoin.</p>
+                        <p>Une session 1:1 est un accompagnement personnalisé où nous créons ensemble un plan d'action adapté à tes objectifs : améliorer le sommeil, réduire le stress chronique, retrouver clarté mentale et énergie durable. À chaque séance, des tests et des questionnaires mesurent ce qui évolue, pour adapter le plan précisément à ton besoin.</p>
                     </details>
                     <details>
                         <summary>Quelle est la différence avec un coaching classique ?</summary>
-                        <p>Performance Fondamentale ne traite pas le mental et le corps séparément. L'approche agit directement sur le système nerveux, le pont entre corps et esprit, via des techniques de respiration basées sur les preuves scientifiques.</p>
+                        <p>Performance Fondamentale fait le pont entre science et expérience humaine, sans jamais délaisser l'un des deux versants. Un équilibre au service du tien. On ne traite pas le mental et le corps séparément : l'approche agit directement sur le système nerveux, le lien entre corps et esprit.</p>
                     </details>
                 </div>
             </div>
