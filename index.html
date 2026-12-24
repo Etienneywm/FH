@@ -578,6 +578,7 @@
         .pf-proof .testi-slide { display: block; }
         .pf-proof .testi-name, .pf-proof .testi-role { display: inline; }
         .pf-proof .testi-name::after { content: ' · '; color: var(--pf-muted); }
+        .pf-proof .testi-name:has(+ .testi-role:empty)::after { content: none; }
         .pf-proof .testi-controls { margin-top: 14px; gap: 16px; }
         .pf-proof .testi-arrow { width: 36px; height: 36px; }
         .pf-proof .testi-google { max-width: 980px; margin-top: 18px; padding-top: 14px; gap: 4px 24px; }
@@ -704,13 +705,13 @@
                 <div class="hero-content">
                     <p class="pf-kicker">Énergie · Clarté · Ancrage</p>
                     <h1>Rester clair quand tout s'accélère</h1>
-                    <p class="lead">Une approche par le sommeil, la régulation du système nerveux et la respiration fondée sur les preuves et l'écoute de votre expérience.</p>
+                    <p class="lead">Une approche par le sommeil, la régulation du système nerveux et la respiration fondée sur les preuves et l'écoute de ton expérience.</p>
                     <div class="hero-actions">
                         <a href="#contact" class="pf-cta">Candidater</a>
                         <a href="#pain" class="pf-link">Découvrir l'approche <span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
-            </div> t
+            </div>
             <div class="hero-media">
                 <img src="etienne.jpg" alt="Etienne Yong - Performance Fondamentale" width="1200" height="1500" fetchpriority="high">
             </div>
